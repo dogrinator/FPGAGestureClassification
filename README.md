@@ -30,5 +30,3 @@ Draw when recording starts. Enter repeats; `status`, `cancel`, and `quit` are av
 
 Optional recording: run `python pc/control.py --port /dev/ttyUSB1 --capture`,
 then `python pc/record.py --port /dev/ttyUSB1 --samples 364`. Enter a class label.
-
-Keep the full bitstream, XSA and embedded `partials.h` from the same hardware build.
