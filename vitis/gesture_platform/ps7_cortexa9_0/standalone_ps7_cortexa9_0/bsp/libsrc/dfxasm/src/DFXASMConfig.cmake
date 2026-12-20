@@ -1,0 +1,7 @@
+set(DRIVER_INSTANCES "dfx_axi_shutdown_manager@40020000;dfx_axi_shutdown_manager@40030000")
+set(DRIVER_PROP_0_LIST "xlnx,dfx-axi-shutdown-manager-1.0;0x40020000")
+set(DRIVER_OPTPROP_0_LIST "")
+list(APPEND TOTAL_DRIVER_PROP_LIST DRIVER_PROP_0_LIST)
+set(DRIVER_PROP_1_LIST "xlnx,dfx-axi-shutdown-manager-1.0;0x40030000")
+set(DRIVER_OPTPROP_1_LIST "")
+list(APPEND TOTAL_DRIVER_PROP_LIST DRIVER_PROP_1_LIST)

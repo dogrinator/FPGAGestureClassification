@@ -1,0 +1,4 @@
+domain_path: zynq_fsbl_bsp
+app_src_dir: ${XILINX_VITIS}/data/embeddedsw/lib/sw_apps/zynq_fsbl
+template: zynq_fsbl
+lang: c

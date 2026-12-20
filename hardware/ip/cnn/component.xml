@@ -1,0 +1,3494 @@
+<?xml version='1.0' encoding='utf-8'?>
+<ns0:component xmlns:ns0="http://www.spiritconsortium.org/XMLSchema/SPIRIT/1685-2009" xmlns:ns1="http://www.xilinx.com" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <ns0:vendor>gesture.local</ns0:vendor>
+  <ns0:library>hls</ns0:library>
+  <ns0:name>gesture_cnn</ns0:name>
+  <ns0:version>1.0</ns0:version>
+  <ns0:busInterfaces>
+    <ns0:busInterface>
+      <ns0:name>s_axi_CTRL</ns0:name>
+      <ns0:busType ns0:vendor="xilinx.com" ns0:library="interface" ns0:name="aximm" ns0:version="1.0" />
+      <ns0:abstractionType ns0:vendor="xilinx.com" ns0:library="interface" ns0:name="aximm_rtl" ns0:version="1.0" />
+      <ns0:slave>
+        <ns0:memoryMapRef ns0:memoryMapRef="s_axi_CTRL" />
+      </ns0:slave>
+      <ns0:portMaps>
+        <ns0:portMap>
+          <ns0:logicalPort>
+            <ns0:name>ARADDR</ns0:name>
+          </ns0:logicalPort>
+          <ns0:physicalPort>
+            <ns0:name>s_axi_CTRL_ARADDR</ns0:name>
+          </ns0:physicalPort>
+        </ns0:portMap>
+        <ns0:portMap>
+          <ns0:logicalPort>
+            <ns0:name>ARREADY</ns0:name>
+          </ns0:logicalPort>
+          <ns0:physicalPort>
+            <ns0:name>s_axi_CTRL_ARREADY</ns0:name>
+          </ns0:physicalPort>
+        </ns0:portMap>
+        <ns0:portMap>
+          <ns0:logicalPort>
+            <ns0:name>ARVALID</ns0:name>
+          </ns0:logicalPort>
+          <ns0:physicalPort>
+            <ns0:name>s_axi_CTRL_ARVALID</ns0:name>
+          </ns0:physicalPort>
+        </ns0:portMap>
+        <ns0:portMap>
+          <ns0:logicalPort>
+            <ns0:name>AWADDR</ns0:name>
+          </ns0:logicalPort>
+          <ns0:physicalPort>
+            <ns0:name>s_axi_CTRL_AWADDR</ns0:name>
+          </ns0:physicalPort>
+        </ns0:portMap>
+        <ns0:portMap>
+          <ns0:logicalPort>
+            <ns0:name>AWREADY</ns0:name>
+          </ns0:logicalPort>
+          <ns0:physicalPort>
+            <ns0:name>s_axi_CTRL_AWREADY</ns0:name>
+          </ns0:physicalPort>
+        </ns0:portMap>
+        <ns0:portMap>
+          <ns0:logicalPort>
+            <ns0:name>AWVALID</ns0:name>
+          </ns0:logicalPort>
+          <ns0:physicalPort>
+            <ns0:name>s_axi_CTRL_AWVALID</ns0:name>
+          </ns0:physicalPort>
+        </ns0:portMap>
+        <ns0:portMap>
+          <ns0:logicalPort>
+            <ns0:name>BREADY</ns0:name>
+          </ns0:logicalPort>
+          <ns0:physicalPort>
+            <ns0:name>s_axi_CTRL_BREADY</ns0:name>
+          </ns0:physicalPort>
+        </ns0:portMap>
+        <ns0:portMap>
+          <ns0:logicalPort>
+            <ns0:name>BRESP</ns0:name>
+          </ns0:logicalPort>
+          <ns0:physicalPort>
+            <ns0:name>s_axi_CTRL_BRESP</ns0:name>
+          </ns0:physicalPort>
+        </ns0:portMap>
+        <ns0:portMap>
+          <ns0:logicalPort>
+            <ns0:name>BVALID</ns0:name>
+          </ns0:logicalPort>
+          <ns0:physicalPort>
+            <ns0:name>s_axi_CTRL_BVALID</ns0:name>
+          </ns0:physicalPort>
+        </ns0:portMap>
+        <ns0:portMap>
+          <ns0:logicalPort>
+            <ns0:name>RDATA</ns0:name>
+          </ns0:logicalPort>
+          <ns0:physicalPort>
+            <ns0:name>s_axi_CTRL_RDATA</ns0:name>
+          </ns0:physicalPort>
+        </ns0:portMap>
+        <ns0:portMap>
+          <ns0:logicalPort>
+            <ns0:name>RREADY</ns0:name>
+          </ns0:logicalPort>
+          <ns0:physicalPort>
+            <ns0:name>s_axi_CTRL_RREADY</ns0:name>
+          </ns0:physicalPort>
+        </ns0:portMap>
+        <ns0:portMap>
+          <ns0:logicalPort>
+            <ns0:name>RRESP</ns0:name>
+          </ns0:logicalPort>
+          <ns0:physicalPort>
+            <ns0:name>s_axi_CTRL_RRESP</ns0:name>
+          </ns0:physicalPort>
+        </ns0:portMap>
+        <ns0:portMap>
+          <ns0:logicalPort>
+            <ns0:name>RVALID</ns0:name>
+          </ns0:logicalPort>
+          <ns0:physicalPort>
+            <ns0:name>s_axi_CTRL_RVALID</ns0:name>
+          </ns0:physicalPort>
+        </ns0:portMap>
+        <ns0:portMap>
+          <ns0:logicalPort>
+            <ns0:name>WDATA</ns0:name>
+          </ns0:logicalPort>
+          <ns0:physicalPort>
+            <ns0:name>s_axi_CTRL_WDATA</ns0:name>
+          </ns0:physicalPort>
+        </ns0:portMap>
+        <ns0:portMap>
+          <ns0:logicalPort>
+            <ns0:name>WREADY</ns0:name>
+          </ns0:logicalPort>
+          <ns0:physicalPort>
+            <ns0:name>s_axi_CTRL_WREADY</ns0:name>
+          </ns0:physicalPort>
+        </ns0:portMap>
+        <ns0:portMap>
+          <ns0:logicalPort>
+            <ns0:name>WSTRB</ns0:name>
+          </ns0:logicalPort>
+          <ns0:physicalPort>
+            <ns0:name>s_axi_CTRL_WSTRB</ns0:name>
+          </ns0:physicalPort>
+        </ns0:portMap>
+        <ns0:portMap>
+          <ns0:logicalPort>
+            <ns0:name>WVALID</ns0:name>
+          </ns0:logicalPort>
+          <ns0:physicalPort>
+            <ns0:name>s_axi_CTRL_WVALID</ns0:name>
+          </ns0:physicalPort>
+        </ns0:portMap>
+      </ns0:portMaps>
+      <ns0:parameters>
+        <ns0:parameter>
+          <ns0:name>ADDR_WIDTH</ns0:name>
+          <ns0:value ns0:id="BUSIFPARAM_VALUE.S_AXI_CTRL.ADDR_WIDTH">8</ns0:value>
+        </ns0:parameter>
+        <ns0:parameter>
+          <ns0:name>DATA_WIDTH</ns0:name>
+          <ns0:value ns0:id="BUSIFPARAM_VALUE.S_AXI_CTRL.DATA_WIDTH">32</ns0:value>
+        </ns0:parameter>
+        <ns0:parameter>
+          <ns0:name>PROTOCOL</ns0:name>
+          <ns0:value ns0:id="BUSIFPARAM_VALUE.S_AXI_CTRL.PROTOCOL">AXI4LITE</ns0:value>
+        </ns0:parameter>
+        <ns0:parameter>
+          <ns0:name>READ_WRITE_MODE</ns0:name>
+          <ns0:value ns0:id="BUSIFPARAM_VALUE.S_AXI_CTRL.READ_WRITE_MODE">READ_WRITE</ns0:value>
+        </ns0:parameter>
+      </ns0:parameters>
+    </ns0:busInterface>
+    <ns0:busInterface>
+      <ns0:name>ap_clk</ns0:name>
+      <ns0:busType ns0:vendor="xilinx.com" ns0:library="signal" ns0:name="clock" ns0:version="1.0" />
+      <ns0:abstractionType ns0:vendor="xilinx.com" ns0:library="signal" ns0:name="clock_rtl" ns0:version="1.0" />
+      <ns0:slave />
+      <ns0:portMaps>
+        <ns0:portMap>
+          <ns0:logicalPort>
+            <ns0:name>CLK</ns0:name>
+          </ns0:logicalPort>
+          <ns0:physicalPort>
+            <ns0:name>ap_clk</ns0:name>
+          </ns0:physicalPort>
+        </ns0:portMap>
+      </ns0:portMaps>
+      <ns0:parameters>
+        <ns0:parameter>
+          <ns0:name>ASSOCIATED_BUSIF</ns0:name>
+          <ns0:value ns0:id="BUSIFPARAM_VALUE.AP_CLK.ASSOCIATED_BUSIF">s_axi_CTRL:m_axi_gmem</ns0:value>
+        </ns0:parameter>
+        <ns0:parameter>
+          <ns0:name>ASSOCIATED_RESET</ns0:name>
+          <ns0:value ns0:id="BUSIFPARAM_VALUE.AP_CLK.ASSOCIATED_RESET">ap_rst_n</ns0:value>
+        </ns0:parameter>
+      </ns0:parameters>
+    </ns0:busInterface>
+    <ns0:busInterface>
+      <ns0:name>ap_rst_n</ns0:name>
+      <ns0:busType ns0:vendor="xilinx.com" ns0:library="signal" ns0:name="reset" ns0:version="1.0" />
+      <ns0:abstractionType ns0:vendor="xilinx.com" ns0:library="signal" ns0:name="reset_rtl" ns0:version="1.0" />
+      <ns0:slave />
+      <ns0:portMaps>
+        <ns0:portMap>
+          <ns0:logicalPort>
+            <ns0:name>RST</ns0:name>
+          </ns0:logicalPort>
+          <ns0:physicalPort>
+            <ns0:name>ap_rst_n</ns0:name>
+          </ns0:physicalPort>
+        </ns0:portMap>
+      </ns0:portMaps>
+      <ns0:parameters>
+        <ns0:parameter>
+          <ns0:name>POLARITY</ns0:name>
+          <ns0:value ns0:id="BUSIFPARAM_VALUE.AP_RST_N.POLARITY">ACTIVE_LOW</ns0:value>
+        </ns0:parameter>
+      </ns0:parameters>
+    </ns0:busInterface>
+    <ns0:busInterface>
+      <ns0:name>interrupt</ns0:name>
+      <ns0:busType ns0:vendor="xilinx.com" ns0:library="signal" ns0:name="interrupt" ns0:version="1.0" />
+      <ns0:abstractionType ns0:vendor="xilinx.com" ns0:library="signal" ns0:name="interrupt_rtl" ns0:version="1.0" />
+      <ns0:master />
+      <ns0:portMaps>
+        <ns0:portMap>
+          <ns0:logicalPort>
+            <ns0:name>INTERRUPT</ns0:name>
+          </ns0:logicalPort>
+          <ns0:physicalPort>
+            <ns0:name>interrupt</ns0:name>
+          </ns0:physicalPort>
+        </ns0:portMap>
+      </ns0:portMaps>
+      <ns0:parameters>
+        <ns0:parameter>
+          <ns0:name>SENSITIVITY</ns0:name>
+          <ns0:value ns0:id="BUSIFPARAM_VALUE.INTERRUPT.SENSITIVITY">LEVEL_HIGH</ns0:value>
+        </ns0:parameter>
+      </ns0:parameters>
+    </ns0:busInterface>
+    <ns0:busInterface>
+      <ns0:name>m_axi_gmem</ns0:name>
+      <ns0:busType ns0:vendor="xilinx.com" ns0:library="interface" ns0:name="aximm" ns0:version="1.0" />
+      <ns0:abstractionType ns0:vendor="xilinx.com" ns0:library="interface" ns0:name="aximm_rtl" ns0:version="1.0" />
+      <ns0:master>
+        <ns0:addressSpaceRef ns0:addressSpaceRef="Data_m_axi_gmem" />
+      </ns0:master>
+      <ns0:portMaps>
+        <ns0:portMap>
+          <ns0:logicalPort>
+            <ns0:name>ARADDR</ns0:name>
+          </ns0:logicalPort>
+          <ns0:physicalPort>
+            <ns0:name>m_axi_gmem_ARADDR</ns0:name>
+          </ns0:physicalPort>
+        </ns0:portMap>
+        <ns0:portMap>
+          <ns0:logicalPort>
+            <ns0:name>ARBURST</ns0:name>
+          </ns0:logicalPort>
+          <ns0:physicalPort>
+            <ns0:name>m_axi_gmem_ARBURST</ns0:name>
+          </ns0:physicalPort>
+        </ns0:portMap>
+        <ns0:portMap>
+          <ns0:logicalPort>
+            <ns0:name>ARCACHE</ns0:name>
+          </ns0:logicalPort>
+          <ns0:physicalPort>
+            <ns0:name>m_axi_gmem_ARCACHE</ns0:name>
+          </ns0:physicalPort>
+        </ns0:portMap>
+        <ns0:portMap>
+          <ns0:logicalPort>
+            <ns0:name>ARID</ns0:name>
+          </ns0:logicalPort>
+          <ns0:physicalPort>
+            <ns0:name>m_axi_gmem_ARID</ns0:name>
+          </ns0:physicalPort>
+        </ns0:portMap>
+        <ns0:portMap>
+          <ns0:logicalPort>
+            <ns0:name>ARLEN</ns0:name>
+          </ns0:logicalPort>
+          <ns0:physicalPort>
+            <ns0:name>m_axi_gmem_ARLEN</ns0:name>
+          </ns0:physicalPort>
+        </ns0:portMap>
+        <ns0:portMap>
+          <ns0:logicalPort>
+            <ns0:name>ARLOCK</ns0:name>
+          </ns0:logicalPort>
+          <ns0:physicalPort>
+            <ns0:name>m_axi_gmem_ARLOCK</ns0:name>
+          </ns0:physicalPort>
+        </ns0:portMap>
+        <ns0:portMap>
+          <ns0:logicalPort>
+            <ns0:name>ARPROT</ns0:name>
+          </ns0:logicalPort>
+          <ns0:physicalPort>
+            <ns0:name>m_axi_gmem_ARPROT</ns0:name>
+          </ns0:physicalPort>
+        </ns0:portMap>
+        <ns0:portMap>
+          <ns0:logicalPort>
+            <ns0:name>ARQOS</ns0:name>
+          </ns0:logicalPort>
+          <ns0:physicalPort>
+            <ns0:name>m_axi_gmem_ARQOS</ns0:name>
+          </ns0:physicalPort>
+        </ns0:portMap>
+        <ns0:portMap>
+          <ns0:logicalPort>
+            <ns0:name>ARREADY</ns0:name>
+          </ns0:logicalPort>
+          <ns0:physicalPort>
+            <ns0:name>m_axi_gmem_ARREADY</ns0:name>
+          </ns0:physicalPort>
+        </ns0:portMap>
+        <ns0:portMap>
+          <ns0:logicalPort>
+            <ns0:name>ARREGION</ns0:name>
+          </ns0:logicalPort>
+          <ns0:physicalPort>
+            <ns0:name>m_axi_gmem_ARREGION</ns0:name>
+          </ns0:physicalPort>
+        </ns0:portMap>
+        <ns0:portMap>
+          <ns0:logicalPort>
+            <ns0:name>ARSIZE</ns0:name>
+          </ns0:logicalPort>
+          <ns0:physicalPort>
+            <ns0:name>m_axi_gmem_ARSIZE</ns0:name>
+          </ns0:physicalPort>
+        </ns0:portMap>
+        <ns0:portMap>
+          <ns0:logicalPort>
+            <ns0:name>ARUSER</ns0:name>
+          </ns0:logicalPort>
+          <ns0:physicalPort>
+            <ns0:name>m_axi_gmem_ARUSER</ns0:name>
+          </ns0:physicalPort>
+        </ns0:portMap>
+        <ns0:portMap>
+          <ns0:logicalPort>
+            <ns0:name>ARVALID</ns0:name>
+          </ns0:logicalPort>
+          <ns0:physicalPort>
+            <ns0:name>m_axi_gmem_ARVALID</ns0:name>
+          </ns0:physicalPort>
+        </ns0:portMap>
+        <ns0:portMap>
+          <ns0:logicalPort>
+            <ns0:name>AWADDR</ns0:name>
+          </ns0:logicalPort>
+          <ns0:physicalPort>
+            <ns0:name>m_axi_gmem_AWADDR</ns0:name>
+          </ns0:physicalPort>
+        </ns0:portMap>
+        <ns0:portMap>
+          <ns0:logicalPort>
+            <ns0:name>AWBURST</ns0:name>
+          </ns0:logicalPort>
+          <ns0:physicalPort>
+            <ns0:name>m_axi_gmem_AWBURST</ns0:name>
+          </ns0:physicalPort>
+        </ns0:portMap>
+        <ns0:portMap>
+          <ns0:logicalPort>
+            <ns0:name>AWCACHE</ns0:name>
+          </ns0:logicalPort>
+          <ns0:physicalPort>
+            <ns0:name>m_axi_gmem_AWCACHE</ns0:name>
+          </ns0:physicalPort>
+        </ns0:portMap>
+        <ns0:portMap>
+          <ns0:logicalPort>
+            <ns0:name>AWID</ns0:name>
+          </ns0:logicalPort>
+          <ns0:physicalPort>
+            <ns0:name>m_axi_gmem_AWID</ns0:name>
+          </ns0:physicalPort>
+        </ns0:portMap>
+        <ns0:portMap>
+          <ns0:logicalPort>
+            <ns0:name>AWLEN</ns0:name>
+          </ns0:logicalPort>
+          <ns0:physicalPort>
+            <ns0:name>m_axi_gmem_AWLEN</ns0:name>
+          </ns0:physicalPort>
+        </ns0:portMap>
+        <ns0:portMap>
+          <ns0:logicalPort>
+            <ns0:name>AWLOCK</ns0:name>
+          </ns0:logicalPort>
+          <ns0:physicalPort>
+            <ns0:name>m_axi_gmem_AWLOCK</ns0:name>
+          </ns0:physicalPort>
+        </ns0:portMap>
+        <ns0:portMap>
+          <ns0:logicalPort>
+            <ns0:name>AWPROT</ns0:name>
+          </ns0:logicalPort>
+          <ns0:physicalPort>
+            <ns0:name>m_axi_gmem_AWPROT</ns0:name>
+          </ns0:physicalPort>
+        </ns0:portMap>
+        <ns0:portMap>
+          <ns0:logicalPort>
+            <ns0:name>AWQOS</ns0:name>
+          </ns0:logicalPort>
+          <ns0:physicalPort>
+            <ns0:name>m_axi_gmem_AWQOS</ns0:name>
+          </ns0:physicalPort>
+        </ns0:portMap>
+        <ns0:portMap>
+          <ns0:logicalPort>
+            <ns0:name>AWREADY</ns0:name>
+          </ns0:logicalPort>
+          <ns0:physicalPort>
+            <ns0:name>m_axi_gmem_AWREADY</ns0:name>
+          </ns0:physicalPort>
+        </ns0:portMap>
+        <ns0:portMap>
+          <ns0:logicalPort>
+            <ns0:name>AWREGION</ns0:name>
+          </ns0:logicalPort>
+          <ns0:physicalPort>
+            <ns0:name>m_axi_gmem_AWREGION</ns0:name>
+          </ns0:physicalPort>
+        </ns0:portMap>
+        <ns0:portMap>
+          <ns0:logicalPort>
+            <ns0:name>AWSIZE</ns0:name>
+          </ns0:logicalPort>
+          <ns0:physicalPort>
+            <ns0:name>m_axi_gmem_AWSIZE</ns0:name>
+          </ns0:physicalPort>
+        </ns0:portMap>
+        <ns0:portMap>
+          <ns0:logicalPort>
+            <ns0:name>AWUSER</ns0:name>
+          </ns0:logicalPort>
+          <ns0:physicalPort>
+            <ns0:name>m_axi_gmem_AWUSER</ns0:name>
+          </ns0:physicalPort>
+        </ns0:portMap>
+        <ns0:portMap>
+          <ns0:logicalPort>
+            <ns0:name>AWVALID</ns0:name>
+          </ns0:logicalPort>
+          <ns0:physicalPort>
+            <ns0:name>m_axi_gmem_AWVALID</ns0:name>
+          </ns0:physicalPort>
+        </ns0:portMap>
+        <ns0:portMap>
+          <ns0:logicalPort>
+            <ns0:name>BID</ns0:name>
+          </ns0:logicalPort>
+          <ns0:physicalPort>
+            <ns0:name>m_axi_gmem_BID</ns0:name>
+          </ns0:physicalPort>
+        </ns0:portMap>
+        <ns0:portMap>
+          <ns0:logicalPort>
+            <ns0:name>BREADY</ns0:name>
+          </ns0:logicalPort>
+          <ns0:physicalPort>
+            <ns0:name>m_axi_gmem_BREADY</ns0:name>
+          </ns0:physicalPort>
+        </ns0:portMap>
+        <ns0:portMap>
+          <ns0:logicalPort>
+            <ns0:name>BRESP</ns0:name>
+          </ns0:logicalPort>
+          <ns0:physicalPort>
+            <ns0:name>m_axi_gmem_BRESP</ns0:name>
+          </ns0:physicalPort>
+        </ns0:portMap>
+        <ns0:portMap>
+          <ns0:logicalPort>
+            <ns0:name>BUSER</ns0:name>
+          </ns0:logicalPort>
+          <ns0:physicalPort>
+            <ns0:name>m_axi_gmem_BUSER</ns0:name>
+          </ns0:physicalPort>
+        </ns0:portMap>
+        <ns0:portMap>
+          <ns0:logicalPort>
+            <ns0:name>BVALID</ns0:name>
+          </ns0:logicalPort>
+          <ns0:physicalPort>
+            <ns0:name>m_axi_gmem_BVALID</ns0:name>
+          </ns0:physicalPort>
+        </ns0:portMap>
+        <ns0:portMap>
+          <ns0:logicalPort>
+            <ns0:name>RDATA</ns0:name>
+          </ns0:logicalPort>
+          <ns0:physicalPort>
+            <ns0:name>m_axi_gmem_RDATA</ns0:name>
+          </ns0:physicalPort>
+        </ns0:portMap>
+        <ns0:portMap>
+          <ns0:logicalPort>
+            <ns0:name>RID</ns0:name>
+          </ns0:logicalPort>
+          <ns0:physicalPort>
+            <ns0:name>m_axi_gmem_RID</ns0:name>
+          </ns0:physicalPort>
+        </ns0:portMap>
+        <ns0:portMap>
+          <ns0:logicalPort>
+            <ns0:name>RLAST</ns0:name>
+          </ns0:logicalPort>
+          <ns0:physicalPort>
+            <ns0:name>m_axi_gmem_RLAST</ns0:name>
+          </ns0:physicalPort>
+        </ns0:portMap>
+        <ns0:portMap>
+          <ns0:logicalPort>
+            <ns0:name>RREADY</ns0:name>
+          </ns0:logicalPort>
+          <ns0:physicalPort>
+            <ns0:name>m_axi_gmem_RREADY</ns0:name>
+          </ns0:physicalPort>
+        </ns0:portMap>
+        <ns0:portMap>
+          <ns0:logicalPort>
+            <ns0:name>RRESP</ns0:name>
+          </ns0:logicalPort>
+          <ns0:physicalPort>
+            <ns0:name>m_axi_gmem_RRESP</ns0:name>
+          </ns0:physicalPort>
+        </ns0:portMap>
+        <ns0:portMap>
+          <ns0:logicalPort>
+            <ns0:name>RUSER</ns0:name>
+          </ns0:logicalPort>
+          <ns0:physicalPort>
+            <ns0:name>m_axi_gmem_RUSER</ns0:name>
+          </ns0:physicalPort>
+        </ns0:portMap>
+        <ns0:portMap>
+          <ns0:logicalPort>
+            <ns0:name>RVALID</ns0:name>
+          </ns0:logicalPort>
+          <ns0:physicalPort>
+            <ns0:name>m_axi_gmem_RVALID</ns0:name>
+          </ns0:physicalPort>
+        </ns0:portMap>
+        <ns0:portMap>
+          <ns0:logicalPort>
+            <ns0:name>WDATA</ns0:name>
+          </ns0:logicalPort>
+          <ns0:physicalPort>
+            <ns0:name>m_axi_gmem_WDATA</ns0:name>
+          </ns0:physicalPort>
+        </ns0:portMap>
+        <ns0:portMap>
+          <ns0:logicalPort>
+            <ns0:name>WID</ns0:name>
+          </ns0:logicalPort>
+          <ns0:physicalPort>
+            <ns0:name>m_axi_gmem_WID</ns0:name>
+          </ns0:physicalPort>
+        </ns0:portMap>
+        <ns0:portMap>
+          <ns0:logicalPort>
+            <ns0:name>WLAST</ns0:name>
+          </ns0:logicalPort>
+          <ns0:physicalPort>
+            <ns0:name>m_axi_gmem_WLAST</ns0:name>
+          </ns0:physicalPort>
+        </ns0:portMap>
+        <ns0:portMap>
+          <ns0:logicalPort>
+            <ns0:name>WREADY</ns0:name>
+          </ns0:logicalPort>
+          <ns0:physicalPort>
+            <ns0:name>m_axi_gmem_WREADY</ns0:name>
+          </ns0:physicalPort>
+        </ns0:portMap>
+        <ns0:portMap>
+          <ns0:logicalPort>
+            <ns0:name>WSTRB</ns0:name>
+          </ns0:logicalPort>
+          <ns0:physicalPort>
+            <ns0:name>m_axi_gmem_WSTRB</ns0:name>
+          </ns0:physicalPort>
+        </ns0:portMap>
+        <ns0:portMap>
+          <ns0:logicalPort>
+            <ns0:name>WUSER</ns0:name>
+          </ns0:logicalPort>
+          <ns0:physicalPort>
+            <ns0:name>m_axi_gmem_WUSER</ns0:name>
+          </ns0:physicalPort>
+        </ns0:portMap>
+        <ns0:portMap>
+          <ns0:logicalPort>
+            <ns0:name>WVALID</ns0:name>
+          </ns0:logicalPort>
+          <ns0:physicalPort>
+            <ns0:name>m_axi_gmem_WVALID</ns0:name>
+          </ns0:physicalPort>
+        </ns0:portMap>
+      </ns0:portMaps>
+      <ns0:parameters>
+        <ns0:parameter>
+          <ns0:name>NUM_READ_OUTSTANDING</ns0:name>
+          <ns0:value ns0:id="BUSIFPARAM_VALUE.M_AXI_GMEM.NUM_READ_OUTSTANDING">1</ns0:value>
+        </ns0:parameter>
+        <ns0:parameter>
+          <ns0:name>NUM_WRITE_OUTSTANDING</ns0:name>
+          <ns0:value ns0:id="BUSIFPARAM_VALUE.M_AXI_GMEM.NUM_WRITE_OUTSTANDING">16</ns0:value>
+        </ns0:parameter>
+        <ns0:parameter>
+          <ns0:name>MAX_READ_BURST_LENGTH</ns0:name>
+          <ns0:value ns0:id="BUSIFPARAM_VALUE.M_AXI_GMEM.MAX_READ_BURST_LENGTH">16</ns0:value>
+        </ns0:parameter>
+        <ns0:parameter>
+          <ns0:name>MAX_WRITE_BURST_LENGTH</ns0:name>
+          <ns0:value ns0:id="BUSIFPARAM_VALUE.M_AXI_GMEM.MAX_WRITE_BURST_LENGTH">16</ns0:value>
+        </ns0:parameter>
+        <ns0:parameter>
+          <ns0:name>MAX_BURST_LENGTH</ns0:name>
+          <ns0:value ns0:id="BUSIFPARAM_VALUE.M_AXI_GMEM.MAX_BURST_LENGTH">256</ns0:value>
+        </ns0:parameter>
+        <ns0:parameter>
+          <ns0:name>PROTOCOL</ns0:name>
+          <ns0:value ns0:id="BUSIFPARAM_VALUE.M_AXI_GMEM.PROTOCOL">AXI4</ns0:value>
+        </ns0:parameter>
+        <ns0:parameter>
+          <ns0:name>READ_WRITE_MODE</ns0:name>
+          <ns0:value ns0:id="BUSIFPARAM_VALUE.M_AXI_GMEM.READ_WRITE_MODE">READ_ONLY</ns0:value>
+        </ns0:parameter>
+        <ns0:parameter>
+          <ns0:name>HAS_BURST</ns0:name>
+          <ns0:value ns0:id="BUSIFPARAM_VALUE.M_AXI_GMEM.HAS_BURST">0</ns0:value>
+        </ns0:parameter>
+        <ns0:parameter>
+          <ns0:name>SUPPORTS_NARROW_BURST</ns0:name>
+          <ns0:value ns0:id="BUSIFPARAM_VALUE.M_AXI_GMEM.SUPPORTS_NARROW_BURST">0</ns0:value>
+        </ns0:parameter>
+        <ns0:parameter>
+          <ns0:name>ADDR_WIDTH</ns0:name>
+          <ns0:value ns0:id="BUSIFPARAM_VALUE.M_AXI_GMEM.ADDR_WIDTH">64</ns0:value>
+        </ns0:parameter>
+      </ns0:parameters>
+    </ns0:busInterface>
+  </ns0:busInterfaces>
+  <ns0:addressSpaces>
+    <ns0:addressSpace>
+      <ns0:name>Data_m_axi_gmem</ns0:name>
+      <ns0:range>16E</ns0:range>
+      <ns0:width ns0:format="long">64</ns0:width>
+      <ns0:parameters>
+        <ns0:parameter>
+          <ns0:name>DEPENDENT_ON</ns0:name>
+          <ns0:value ns0:id="ADDRSPACEPARAM_VALUE.DATA_M_AXI_GMEM.DEPENDENT_ON">s_axi_CTRL</ns0:value>
+        </ns0:parameter>
+        <ns0:parameter>
+          <ns0:name>PREFERRED_USAGE</ns0:name>
+          <ns0:value ns0:id="ADDRSPACEPARAM_VALUE.DATA_M_AXI_GMEM.PREFERRED_USAGE">MEMORY</ns0:value>
+        </ns0:parameter>
+      </ns0:parameters>
+    </ns0:addressSpace>
+  </ns0:addressSpaces>
+  <ns0:memoryMaps>
+    <ns0:memoryMap>
+      <ns0:name>s_axi_CTRL</ns0:name>
+      <ns0:addressBlock>
+        <ns0:name>Reg</ns0:name>
+        <ns0:baseAddress ns0:format="long">0</ns0:baseAddress>
+        <ns0:range ns0:format="long" ns0:resolve="generated">65536</ns0:range>
+        <ns0:width ns0:format="long">32</ns0:width>
+        <ns0:usage>register</ns0:usage>
+        <ns0:access>read-write</ns0:access>
+        <ns0:parameters>
+          <ns0:parameter>
+            <ns0:name>OFFSET_BASE_PARAM</ns0:name>
+            <ns0:value ns0:id="ADDRBLOCKPARAM_VALUE.S_AXI_CTRL.REG.OFFSET_BASE_PARAM">C_S_AXI_CTRL_BASEADDR</ns0:value>
+          </ns0:parameter>
+          <ns0:parameter>
+            <ns0:name>OFFSET_HIGH_PARAM</ns0:name>
+            <ns0:value ns0:id="ADDRBLOCKPARAM_VALUE.S_AXI_CTRL.REG.OFFSET_HIGH_PARAM">C_S_AXI_CTRL_HIGHADDR</ns0:value>
+          </ns0:parameter>
+        </ns0:parameters>
+        <ns0:register>
+          <ns0:name>CTRL</ns0:name>
+          <ns0:displayName>CTRL</ns0:displayName>
+          <ns0:description>Control signals</ns0:description>
+          <ns0:addressOffset>0</ns0:addressOffset>
+          <ns0:size ns0:format="long">32</ns0:size>
+          <ns0:access>read-write</ns0:access>
+          <ns0:reset>
+            <ns0:value ns0:format="long">0</ns0:value>
+          </ns0:reset>
+          <ns0:field>
+            <ns0:name>AP_START</ns0:name>
+            <ns0:description>Control signal Register for 'ap_start'.</ns0:description>
+            <ns0:bitOffset>0</ns0:bitOffset>
+            <ns0:bitWidth ns0:format="long">1</ns0:bitWidth>
+            <ns0:access>read-write</ns0:access>
+            <ns0:modifiedWriteValue>modify</ns0:modifiedWriteValue>
+            <ns0:writeValueConstraint>
+              <ns0:minimum>0</ns0:minimum>
+              <ns0:maximum>0</ns0:maximum>
+            </ns0:writeValueConstraint>
+            <ns0:testable ns0:testConstraint="unconstrained">false</ns0:testable>
+          </ns0:field>
+          <ns0:field>
+            <ns0:name>AP_DONE</ns0:name>
+            <ns0:description>Control signal Register for 'ap_done'.</ns0:description>
+            <ns0:bitOffset>1</ns0:bitOffset>
+            <ns0:bitWidth ns0:format="long">1</ns0:bitWidth>
+            <ns0:access>read-only</ns0:access>
+            <ns0:writeValueConstraint>
+              <ns0:minimum>0</ns0:minimum>
+              <ns0:maximum>0</ns0:maximum>
+            </ns0:writeValueConstraint>
+            <ns0:readAction>modify</ns0:readAction>
+            <ns0:testable ns0:testConstraint="unconstrained">false</ns0:testable>
+          </ns0:field>
+          <ns0:field>
+            <ns0:name>AP_IDLE</ns0:name>
+            <ns0:description>Control signal Register for 'ap_idle'.</ns0:description>
+            <ns0:bitOffset>2</ns0:bitOffset>
+            <ns0:bitWidth ns0:format="long">1</ns0:bitWidth>
+            <ns0:access>read-only</ns0:access>
+            <ns0:writeValueConstraint>
+              <ns0:minimum>0</ns0:minimum>
+              <ns0:maximum>0</ns0:maximum>
+            </ns0:writeValueConstraint>
+            <ns0:readAction>modify</ns0:readAction>
+            <ns0:testable ns0:testConstraint="unconstrained">false</ns0:testable>
+          </ns0:field>
+          <ns0:field>
+            <ns0:name>AP_READY</ns0:name>
+            <ns0:description>Control signal Register for 'ap_ready'.</ns0:description>
+            <ns0:bitOffset>3</ns0:bitOffset>
+            <ns0:bitWidth ns0:format="long">1</ns0:bitWidth>
+            <ns0:access>read-only</ns0:access>
+            <ns0:writeValueConstraint>
+              <ns0:minimum>0</ns0:minimum>
+              <ns0:maximum>0</ns0:maximum>
+            </ns0:writeValueConstraint>
+            <ns0:readAction>modify</ns0:readAction>
+            <ns0:testable ns0:testConstraint="unconstrained">false</ns0:testable>
+          </ns0:field>
+          <ns0:field>
+            <ns0:name>RESERVED_1</ns0:name>
+            <ns0:description>Reserved.  0s on read.</ns0:description>
+            <ns0:bitOffset>4</ns0:bitOffset>
+            <ns0:bitWidth ns0:format="long">3</ns0:bitWidth>
+            <ns0:access>read-only</ns0:access>
+            <ns0:writeValueConstraint>
+              <ns0:minimum>0</ns0:minimum>
+              <ns0:maximum>0</ns0:maximum>
+            </ns0:writeValueConstraint>
+            <ns0:readAction>modify</ns0:readAction>
+            <ns0:testable ns0:testConstraint="unconstrained">false</ns0:testable>
+          </ns0:field>
+          <ns0:field>
+            <ns0:name>AUTO_RESTART</ns0:name>
+            <ns0:description>Control signal Register for 'auto_restart'.</ns0:description>
+            <ns0:bitOffset>7</ns0:bitOffset>
+            <ns0:bitWidth ns0:format="long">1</ns0:bitWidth>
+            <ns0:access>read-write</ns0:access>
+            <ns0:modifiedWriteValue>modify</ns0:modifiedWriteValue>
+            <ns0:writeValueConstraint>
+              <ns0:minimum>0</ns0:minimum>
+              <ns0:maximum>0</ns0:maximum>
+            </ns0:writeValueConstraint>
+            <ns0:testable ns0:testConstraint="unconstrained">false</ns0:testable>
+          </ns0:field>
+          <ns0:field>
+            <ns0:name>RESERVED_2</ns0:name>
+            <ns0:description>Reserved.  0s on read.</ns0:description>
+            <ns0:bitOffset>8</ns0:bitOffset>
+            <ns0:bitWidth ns0:format="long">1</ns0:bitWidth>
+            <ns0:access>read-only</ns0:access>
+            <ns0:writeValueConstraint>
+              <ns0:minimum>0</ns0:minimum>
+              <ns0:maximum>0</ns0:maximum>
+            </ns0:writeValueConstraint>
+            <ns0:readAction>modify</ns0:readAction>
+            <ns0:testable ns0:testConstraint="unconstrained">false</ns0:testable>
+          </ns0:field>
+          <ns0:field>
+            <ns0:name>INTERRUPT</ns0:name>
+            <ns0:description>Control signal Register for 'interrupt'.</ns0:description>
+            <ns0:bitOffset>9</ns0:bitOffset>
+            <ns0:bitWidth ns0:format="long">1</ns0:bitWidth>
+            <ns0:access>read-only</ns0:access>
+            <ns0:writeValueConstraint>
+              <ns0:minimum>0</ns0:minimum>
+              <ns0:maximum>0</ns0:maximum>
+            </ns0:writeValueConstraint>
+            <ns0:readAction>modify</ns0:readAction>
+            <ns0:testable ns0:testConstraint="unconstrained">false</ns0:testable>
+          </ns0:field>
+          <ns0:field>
+            <ns0:name>RESERVED_3</ns0:name>
+            <ns0:description>Reserved.  0s on read.</ns0:description>
+            <ns0:bitOffset>10</ns0:bitOffset>
+            <ns0:bitWidth ns0:format="long">22</ns0:bitWidth>
+            <ns0:access>read-only</ns0:access>
+            <ns0:writeValueConstraint>
+              <ns0:minimum>0</ns0:minimum>
+              <ns0:maximum>0</ns0:maximum>
+            </ns0:writeValueConstraint>
+            <ns0:readAction>modify</ns0:readAction>
+            <ns0:testable ns0:testConstraint="unconstrained">false</ns0:testable>
+          </ns0:field>
+        </ns0:register>
+        <ns0:register>
+          <ns0:name>GIER</ns0:name>
+          <ns0:displayName>GIER</ns0:displayName>
+          <ns0:description>Global Interrupt Enable Register</ns0:description>
+          <ns0:addressOffset>4</ns0:addressOffset>
+          <ns0:size ns0:format="long">32</ns0:size>
+          <ns0:access>read-write</ns0:access>
+          <ns0:reset>
+            <ns0:value ns0:format="long">0</ns0:value>
+          </ns0:reset>
+          <ns0:field>
+            <ns0:name>Enable</ns0:name>
+            <ns0:description>Master enable for the device interrupt output to the system interrupt controller: 0 = Disabled, 1 = Enabled</ns0:description>
+            <ns0:bitOffset>0</ns0:bitOffset>
+            <ns0:bitWidth ns0:format="long">1</ns0:bitWidth>
+            <ns0:access>read-write</ns0:access>
+            <ns0:modifiedWriteValue>modify</ns0:modifiedWriteValue>
+            <ns0:writeValueConstraint>
+              <ns0:minimum>0</ns0:minimum>
+              <ns0:maximum>0</ns0:maximum>
+            </ns0:writeValueConstraint>
+            <ns0:testable ns0:testConstraint="unconstrained">false</ns0:testable>
+          </ns0:field>
+          <ns0:field>
+            <ns0:name>RESERVED</ns0:name>
+            <ns0:description>Reserved.  0s on read.</ns0:description>
+            <ns0:bitOffset>1</ns0:bitOffset>
+            <ns0:bitWidth ns0:format="long">31</ns0:bitWidth>
+            <ns0:access>read-only</ns0:access>
+            <ns0:writeValueConstraint>
+              <ns0:minimum>0</ns0:minimum>
+              <ns0:maximum>0</ns0:maximum>
+            </ns0:writeValueConstraint>
+            <ns0:readAction>modify</ns0:readAction>
+            <ns0:testable ns0:testConstraint="unconstrained">false</ns0:testable>
+          </ns0:field>
+        </ns0:register>
+        <ns0:register>
+          <ns0:name>IP_IER</ns0:name>
+          <ns0:displayName>IP_IER</ns0:displayName>
+          <ns0:description>IP Interrupt Enable Register</ns0:description>
+          <ns0:addressOffset>8</ns0:addressOffset>
+          <ns0:size ns0:format="long">32</ns0:size>
+          <ns0:access>read-write</ns0:access>
+          <ns0:reset>
+            <ns0:value ns0:format="long">0</ns0:value>
+          </ns0:reset>
+          <ns0:field>
+            <ns0:name>CHAN0_INT_EN</ns0:name>
+            <ns0:description>Enable Channel 0 (ap_done) Interrupt.  0 = Disabled, 1 = Enabled.</ns0:description>
+            <ns0:bitOffset>0</ns0:bitOffset>
+            <ns0:bitWidth ns0:format="long">1</ns0:bitWidth>
+            <ns0:access>read-write</ns0:access>
+            <ns0:modifiedWriteValue>modify</ns0:modifiedWriteValue>
+            <ns0:writeValueConstraint>
+              <ns0:minimum>0</ns0:minimum>
+              <ns0:maximum>0</ns0:maximum>
+            </ns0:writeValueConstraint>
+            <ns0:testable ns0:testConstraint="unconstrained">false</ns0:testable>
+          </ns0:field>
+          <ns0:field>
+            <ns0:name>CHAN1_INT_EN</ns0:name>
+            <ns0:description>Enable Channel 1 (ap_ready) Interrupt.  0 = Disabled, 1 = Enabled.</ns0:description>
+            <ns0:bitOffset>1</ns0:bitOffset>
+            <ns0:bitWidth ns0:format="long">1</ns0:bitWidth>
+            <ns0:access>read-write</ns0:access>
+            <ns0:modifiedWriteValue>modify</ns0:modifiedWriteValue>
+            <ns0:writeValueConstraint>
+              <ns0:minimum>0</ns0:minimum>
+              <ns0:maximum>0</ns0:maximum>
+            </ns0:writeValueConstraint>
+            <ns0:testable ns0:testConstraint="unconstrained">false</ns0:testable>
+          </ns0:field>
+          <ns0:field>
+            <ns0:name>RESERVED_0</ns0:name>
+            <ns0:description>Reserved.  0s on read.</ns0:description>
+            <ns0:bitOffset>2</ns0:bitOffset>
+            <ns0:bitWidth ns0:format="long">30</ns0:bitWidth>
+            <ns0:access>read-only</ns0:access>
+            <ns0:writeValueConstraint>
+              <ns0:minimum>0</ns0:minimum>
+              <ns0:maximum>0</ns0:maximum>
+            </ns0:writeValueConstraint>
+            <ns0:readAction>modify</ns0:readAction>
+            <ns0:testable ns0:testConstraint="unconstrained">false</ns0:testable>
+          </ns0:field>
+        </ns0:register>
+        <ns0:register>
+          <ns0:name>IP_ISR</ns0:name>
+          <ns0:displayName>IP_ISR</ns0:displayName>
+          <ns0:description>IP Interrupt Status Register</ns0:description>
+          <ns0:addressOffset>12</ns0:addressOffset>
+          <ns0:size ns0:format="long">32</ns0:size>
+          <ns0:access>read-write</ns0:access>
+          <ns0:reset>
+            <ns0:value ns0:format="long">0</ns0:value>
+          </ns0:reset>
+          <ns0:field>
+            <ns0:name>CHAN0_INT_ST</ns0:name>
+            <ns0:description>Channel 0 (ap_done) Interrupt Status. 0 = No Channel 0 interrupt, 1 = Channel 0 interrupt.</ns0:description>
+            <ns0:bitOffset>0</ns0:bitOffset>
+            <ns0:bitWidth ns0:format="long">1</ns0:bitWidth>
+            <ns0:access>read-only</ns0:access>
+            <ns0:modifiedWriteValue>oneToToggle</ns0:modifiedWriteValue>
+            <ns0:writeValueConstraint>
+              <ns0:minimum>0</ns0:minimum>
+              <ns0:maximum>0</ns0:maximum>
+            </ns0:writeValueConstraint>
+            <ns0:readAction>modify</ns0:readAction>
+            <ns0:testable ns0:testConstraint="unconstrained">false</ns0:testable>
+          </ns0:field>
+          <ns0:field>
+            <ns0:name>CHAN1_INT_ST</ns0:name>
+            <ns0:description>Channel 1 (ap_ready) Interrupt Status. 0 = No Channel 1 interrupt, 1 = Channel 1 interrupt.</ns0:description>
+            <ns0:bitOffset>1</ns0:bitOffset>
+            <ns0:bitWidth ns0:format="long">1</ns0:bitWidth>
+            <ns0:access>read-only</ns0:access>
+            <ns0:modifiedWriteValue>oneToToggle</ns0:modifiedWriteValue>
+            <ns0:writeValueConstraint>
+              <ns0:minimum>0</ns0:minimum>
+              <ns0:maximum>0</ns0:maximum>
+            </ns0:writeValueConstraint>
+            <ns0:readAction>modify</ns0:readAction>
+            <ns0:testable ns0:testConstraint="unconstrained">false</ns0:testable>
+          </ns0:field>
+          <ns0:field>
+            <ns0:name>RESERVED_0</ns0:name>
+            <ns0:description>Reserved.  0s on read.</ns0:description>
+            <ns0:bitOffset>2</ns0:bitOffset>
+            <ns0:bitWidth ns0:format="long">30</ns0:bitWidth>
+            <ns0:access>read-only</ns0:access>
+            <ns0:writeValueConstraint>
+              <ns0:minimum>0</ns0:minimum>
+              <ns0:maximum>0</ns0:maximum>
+            </ns0:writeValueConstraint>
+            <ns0:readAction>modify</ns0:readAction>
+            <ns0:testable ns0:testConstraint="unconstrained">false</ns0:testable>
+          </ns0:field>
+        </ns0:register>
+        <ns0:register>
+          <ns0:name>input_r_1</ns0:name>
+          <ns0:displayName>input_r_1</ns0:displayName>
+          <ns0:description>Data signal of input_r</ns0:description>
+          <ns0:addressOffset>16</ns0:addressOffset>
+          <ns0:size ns0:format="long">32</ns0:size>
+          <ns0:access>write-only</ns0:access>
+          <ns0:reset>
+            <ns0:value ns0:format="long">0</ns0:value>
+          </ns0:reset>
+          <ns0:field>
+            <ns0:name>input_r</ns0:name>
+            <ns0:description>Bit 31 to 0 of input_r</ns0:description>
+            <ns0:bitOffset>0</ns0:bitOffset>
+            <ns0:bitWidth ns0:format="long">32</ns0:bitWidth>
+            <ns0:access>write-only</ns0:access>
+            <ns0:writeValueConstraint>
+              <ns0:minimum>0</ns0:minimum>
+              <ns0:maximum>0</ns0:maximum>
+            </ns0:writeValueConstraint>
+            <ns0:testable ns0:testConstraint="unconstrained">false</ns0:testable>
+          </ns0:field>
+        </ns0:register>
+        <ns0:register>
+          <ns0:name>input_r_2</ns0:name>
+          <ns0:displayName>input_r_2</ns0:displayName>
+          <ns0:description>Data signal of input_r</ns0:description>
+          <ns0:addressOffset>20</ns0:addressOffset>
+          <ns0:size ns0:format="long">32</ns0:size>
+          <ns0:access>write-only</ns0:access>
+          <ns0:reset>
+            <ns0:value ns0:format="long">0</ns0:value>
+          </ns0:reset>
+          <ns0:field>
+            <ns0:name>input_r</ns0:name>
+            <ns0:description>Bit 63 to 32 of input_r</ns0:description>
+            <ns0:bitOffset>0</ns0:bitOffset>
+            <ns0:bitWidth ns0:format="long">32</ns0:bitWidth>
+            <ns0:access>write-only</ns0:access>
+            <ns0:writeValueConstraint>
+              <ns0:minimum>0</ns0:minimum>
+              <ns0:maximum>0</ns0:maximum>
+            </ns0:writeValueConstraint>
+            <ns0:testable ns0:testConstraint="unconstrained">false</ns0:testable>
+          </ns0:field>
+        </ns0:register>
+        <ns0:register>
+          <ns0:name>n_samples</ns0:name>
+          <ns0:displayName>n_samples</ns0:displayName>
+          <ns0:description>Data signal of n_samples</ns0:description>
+          <ns0:addressOffset>28</ns0:addressOffset>
+          <ns0:size ns0:format="long">32</ns0:size>
+          <ns0:access>write-only</ns0:access>
+          <ns0:reset>
+            <ns0:value ns0:format="long">0</ns0:value>
+          </ns0:reset>
+          <ns0:field>
+            <ns0:name>n_samples</ns0:name>
+            <ns0:description>Bit 31 to 0 of n_samples</ns0:description>
+            <ns0:bitOffset>0</ns0:bitOffset>
+            <ns0:bitWidth ns0:format="long">32</ns0:bitWidth>
+            <ns0:access>write-only</ns0:access>
+            <ns0:writeValueConstraint>
+              <ns0:minimum>0</ns0:minimum>
+              <ns0:maximum>0</ns0:maximum>
+            </ns0:writeValueConstraint>
+            <ns0:testable ns0:testConstraint="unconstrained">false</ns0:testable>
+          </ns0:field>
+        </ns0:register>
+        <ns0:register>
+          <ns0:name>prediction</ns0:name>
+          <ns0:displayName>prediction</ns0:displayName>
+          <ns0:description>Data signal of prediction</ns0:description>
+          <ns0:addressOffset>36</ns0:addressOffset>
+          <ns0:size ns0:format="long">32</ns0:size>
+          <ns0:access>read-only</ns0:access>
+          <ns0:reset>
+            <ns0:value ns0:format="long">0</ns0:value>
+          </ns0:reset>
+          <ns0:field>
+            <ns0:name>prediction</ns0:name>
+            <ns0:description>Bit 31 to 0 of prediction</ns0:description>
+            <ns0:bitOffset>0</ns0:bitOffset>
+            <ns0:bitWidth ns0:format="long">32</ns0:bitWidth>
+            <ns0:access>read-only</ns0:access>
+            <ns0:writeValueConstraint>
+              <ns0:minimum>0</ns0:minimum>
+              <ns0:maximum>0</ns0:maximum>
+            </ns0:writeValueConstraint>
+            <ns0:readAction>modify</ns0:readAction>
+            <ns0:testable ns0:testConstraint="unconstrained">false</ns0:testable>
+          </ns0:field>
+        </ns0:register>
+        <ns0:register>
+          <ns0:name>prediction_ctrl</ns0:name>
+          <ns0:displayName>prediction_ctrl</ns0:displayName>
+          <ns0:description>Control signal of prediction</ns0:description>
+          <ns0:addressOffset>40</ns0:addressOffset>
+          <ns0:size ns0:format="long">32</ns0:size>
+          <ns0:access>read-only</ns0:access>
+          <ns0:reset>
+            <ns0:value ns0:format="long">0</ns0:value>
+          </ns0:reset>
+          <ns0:field>
+            <ns0:name>prediction_ap_vld</ns0:name>
+            <ns0:description>Control signal prediction_ap_vld</ns0:description>
+            <ns0:bitOffset>0</ns0:bitOffset>
+            <ns0:bitWidth ns0:format="long">1</ns0:bitWidth>
+            <ns0:access>read-only</ns0:access>
+            <ns0:writeValueConstraint>
+              <ns0:minimum>0</ns0:minimum>
+              <ns0:maximum>0</ns0:maximum>
+            </ns0:writeValueConstraint>
+            <ns0:readAction>modify</ns0:readAction>
+            <ns0:testable ns0:testConstraint="unconstrained">false</ns0:testable>
+          </ns0:field>
+          <ns0:field>
+            <ns0:name>RESERVED</ns0:name>
+            <ns0:description>Reserved.  0s on read.</ns0:description>
+            <ns0:bitOffset>1</ns0:bitOffset>
+            <ns0:bitWidth ns0:format="long">31</ns0:bitWidth>
+            <ns0:access>read-only</ns0:access>
+            <ns0:writeValueConstraint>
+              <ns0:minimum>0</ns0:minimum>
+              <ns0:maximum>0</ns0:maximum>
+            </ns0:writeValueConstraint>
+            <ns0:readAction>modify</ns0:readAction>
+            <ns0:testable ns0:testConstraint="unconstrained">false</ns0:testable>
+          </ns0:field>
+        </ns0:register>
+        <ns0:register>
+          <ns0:name>model_id</ns0:name>
+          <ns0:displayName>model_id</ns0:displayName>
+          <ns0:description>Data signal of model_id</ns0:description>
+          <ns0:addressOffset>96</ns0:addressOffset>
+          <ns0:size ns0:format="long">32</ns0:size>
+          <ns0:access>read-only</ns0:access>
+          <ns0:reset>
+            <ns0:value ns0:format="long">0</ns0:value>
+          </ns0:reset>
+          <ns0:field>
+            <ns0:name>model_id</ns0:name>
+            <ns0:description>Bit 31 to 0 of model_id</ns0:description>
+            <ns0:bitOffset>0</ns0:bitOffset>
+            <ns0:bitWidth ns0:format="long">32</ns0:bitWidth>
+            <ns0:access>read-only</ns0:access>
+            <ns0:writeValueConstraint>
+              <ns0:minimum>0</ns0:minimum>
+              <ns0:maximum>0</ns0:maximum>
+            </ns0:writeValueConstraint>
+            <ns0:readAction>modify</ns0:readAction>
+            <ns0:testable ns0:testConstraint="unconstrained">false</ns0:testable>
+          </ns0:field>
+        </ns0:register>
+        <ns0:register>
+          <ns0:name>model_id_ctrl</ns0:name>
+          <ns0:displayName>model_id_ctrl</ns0:displayName>
+          <ns0:description>Control signal of model_id</ns0:description>
+          <ns0:addressOffset>100</ns0:addressOffset>
+          <ns0:size ns0:format="long">32</ns0:size>
+          <ns0:access>read-only</ns0:access>
+          <ns0:reset>
+            <ns0:value ns0:format="long">0</ns0:value>
+          </ns0:reset>
+          <ns0:field>
+            <ns0:name>model_id_ap_vld</ns0:name>
+            <ns0:description>Control signal model_id_ap_vld</ns0:description>
+            <ns0:bitOffset>0</ns0:bitOffset>
+            <ns0:bitWidth ns0:format="long">1</ns0:bitWidth>
+            <ns0:access>read-only</ns0:access>
+            <ns0:writeValueConstraint>
+              <ns0:minimum>0</ns0:minimum>
+              <ns0:maximum>0</ns0:maximum>
+            </ns0:writeValueConstraint>
+            <ns0:readAction>modify</ns0:readAction>
+            <ns0:testable ns0:testConstraint="unconstrained">false</ns0:testable>
+          </ns0:field>
+          <ns0:field>
+            <ns0:name>RESERVED</ns0:name>
+            <ns0:description>Reserved.  0s on read.</ns0:description>
+            <ns0:bitOffset>1</ns0:bitOffset>
+            <ns0:bitWidth ns0:format="long">31</ns0:bitWidth>
+            <ns0:access>read-only</ns0:access>
+            <ns0:writeValueConstraint>
+              <ns0:minimum>0</ns0:minimum>
+              <ns0:maximum>0</ns0:maximum>
+            </ns0:writeValueConstraint>
+            <ns0:readAction>modify</ns0:readAction>
+            <ns0:testable ns0:testConstraint="unconstrained">false</ns0:testable>
+          </ns0:field>
+        </ns0:register>
+        <ns0:register>
+          <ns0:name>status</ns0:name>
+          <ns0:displayName>status</ns0:displayName>
+          <ns0:description>Data signal of status</ns0:description>
+          <ns0:addressOffset>112</ns0:addressOffset>
+          <ns0:size ns0:format="long">32</ns0:size>
+          <ns0:access>read-only</ns0:access>
+          <ns0:reset>
+            <ns0:value ns0:format="long">0</ns0:value>
+          </ns0:reset>
+          <ns0:field>
+            <ns0:name>status</ns0:name>
+            <ns0:description>Bit 31 to 0 of status</ns0:description>
+            <ns0:bitOffset>0</ns0:bitOffset>
+            <ns0:bitWidth ns0:format="long">32</ns0:bitWidth>
+            <ns0:access>read-only</ns0:access>
+            <ns0:writeValueConstraint>
+              <ns0:minimum>0</ns0:minimum>
+              <ns0:maximum>0</ns0:maximum>
+            </ns0:writeValueConstraint>
+            <ns0:readAction>modify</ns0:readAction>
+            <ns0:testable ns0:testConstraint="unconstrained">false</ns0:testable>
+          </ns0:field>
+        </ns0:register>
+        <ns0:register>
+          <ns0:name>status_ctrl</ns0:name>
+          <ns0:displayName>status_ctrl</ns0:displayName>
+          <ns0:description>Control signal of status</ns0:description>
+          <ns0:addressOffset>116</ns0:addressOffset>
+          <ns0:size ns0:format="long">32</ns0:size>
+          <ns0:access>read-only</ns0:access>
+          <ns0:reset>
+            <ns0:value ns0:format="long">0</ns0:value>
+          </ns0:reset>
+          <ns0:field>
+            <ns0:name>status_ap_vld</ns0:name>
+            <ns0:description>Control signal status_ap_vld</ns0:description>
+            <ns0:bitOffset>0</ns0:bitOffset>
+            <ns0:bitWidth ns0:format="long">1</ns0:bitWidth>
+            <ns0:access>read-only</ns0:access>
+            <ns0:writeValueConstraint>
+              <ns0:minimum>0</ns0:minimum>
+              <ns0:maximum>0</ns0:maximum>
+            </ns0:writeValueConstraint>
+            <ns0:readAction>modify</ns0:readAction>
+            <ns0:testable ns0:testConstraint="unconstrained">false</ns0:testable>
+          </ns0:field>
+          <ns0:field>
+            <ns0:name>RESERVED</ns0:name>
+            <ns0:description>Reserved.  0s on read.</ns0:description>
+            <ns0:bitOffset>1</ns0:bitOffset>
+            <ns0:bitWidth ns0:format="long">31</ns0:bitWidth>
+            <ns0:access>read-only</ns0:access>
+            <ns0:writeValueConstraint>
+              <ns0:minimum>0</ns0:minimum>
+              <ns0:maximum>0</ns0:maximum>
+            </ns0:writeValueConstraint>
+            <ns0:readAction>modify</ns0:readAction>
+            <ns0:testable ns0:testConstraint="unconstrained">false</ns0:testable>
+          </ns0:field>
+        </ns0:register>
+        <ns0:register>
+          <ns0:name>spike_count</ns0:name>
+          <ns0:displayName>spike_count</ns0:displayName>
+          <ns0:description>Data signal of spike_count</ns0:description>
+          <ns0:addressOffset>128</ns0:addressOffset>
+          <ns0:size ns0:format="long">32</ns0:size>
+          <ns0:access>read-only</ns0:access>
+          <ns0:reset>
+            <ns0:value ns0:format="long">0</ns0:value>
+          </ns0:reset>
+          <ns0:field>
+            <ns0:name>spike_count</ns0:name>
+            <ns0:description>Bit 31 to 0 of spike_count</ns0:description>
+            <ns0:bitOffset>0</ns0:bitOffset>
+            <ns0:bitWidth ns0:format="long">32</ns0:bitWidth>
+            <ns0:access>read-only</ns0:access>
+            <ns0:writeValueConstraint>
+              <ns0:minimum>0</ns0:minimum>
+              <ns0:maximum>0</ns0:maximum>
+            </ns0:writeValueConstraint>
+            <ns0:readAction>modify</ns0:readAction>
+            <ns0:testable ns0:testConstraint="unconstrained">false</ns0:testable>
+          </ns0:field>
+        </ns0:register>
+        <ns0:register>
+          <ns0:name>spike_count_ctrl</ns0:name>
+          <ns0:displayName>spike_count_ctrl</ns0:displayName>
+          <ns0:description>Control signal of spike_count</ns0:description>
+          <ns0:addressOffset>132</ns0:addressOffset>
+          <ns0:size ns0:format="long">32</ns0:size>
+          <ns0:access>read-only</ns0:access>
+          <ns0:reset>
+            <ns0:value ns0:format="long">0</ns0:value>
+          </ns0:reset>
+          <ns0:field>
+            <ns0:name>spike_count_ap_vld</ns0:name>
+            <ns0:description>Control signal spike_count_ap_vld</ns0:description>
+            <ns0:bitOffset>0</ns0:bitOffset>
+            <ns0:bitWidth ns0:format="long">1</ns0:bitWidth>
+            <ns0:access>read-only</ns0:access>
+            <ns0:writeValueConstraint>
+              <ns0:minimum>0</ns0:minimum>
+              <ns0:maximum>0</ns0:maximum>
+            </ns0:writeValueConstraint>
+            <ns0:readAction>modify</ns0:readAction>
+            <ns0:testable ns0:testConstraint="unconstrained">false</ns0:testable>
+          </ns0:field>
+          <ns0:field>
+            <ns0:name>RESERVED</ns0:name>
+            <ns0:description>Reserved.  0s on read.</ns0:description>
+            <ns0:bitOffset>1</ns0:bitOffset>
+            <ns0:bitWidth ns0:format="long">31</ns0:bitWidth>
+            <ns0:access>read-only</ns0:access>
+            <ns0:writeValueConstraint>
+              <ns0:minimum>0</ns0:minimum>
+              <ns0:maximum>0</ns0:maximum>
+            </ns0:writeValueConstraint>
+            <ns0:readAction>modify</ns0:readAction>
+            <ns0:testable ns0:testConstraint="unconstrained">false</ns0:testable>
+          </ns0:field>
+        </ns0:register>
+        <ns0:register>
+          <ns0:name>weights_1</ns0:name>
+          <ns0:displayName>weights_1</ns0:displayName>
+          <ns0:description>Data signal of weights</ns0:description>
+          <ns0:addressOffset>144</ns0:addressOffset>
+          <ns0:size ns0:format="long">32</ns0:size>
+          <ns0:access>write-only</ns0:access>
+          <ns0:reset>
+            <ns0:value ns0:format="long">0</ns0:value>
+          </ns0:reset>
+          <ns0:field>
+            <ns0:name>weights</ns0:name>
+            <ns0:description>Bit 31 to 0 of weights</ns0:description>
+            <ns0:bitOffset>0</ns0:bitOffset>
+            <ns0:bitWidth ns0:format="long">32</ns0:bitWidth>
+            <ns0:access>write-only</ns0:access>
+            <ns0:writeValueConstraint>
+              <ns0:minimum>0</ns0:minimum>
+              <ns0:maximum>0</ns0:maximum>
+            </ns0:writeValueConstraint>
+            <ns0:testable ns0:testConstraint="unconstrained">false</ns0:testable>
+          </ns0:field>
+        </ns0:register>
+        <ns0:register>
+          <ns0:name>weights_2</ns0:name>
+          <ns0:displayName>weights_2</ns0:displayName>
+          <ns0:description>Data signal of weights</ns0:description>
+          <ns0:addressOffset>148</ns0:addressOffset>
+          <ns0:size ns0:format="long">32</ns0:size>
+          <ns0:access>write-only</ns0:access>
+          <ns0:reset>
+            <ns0:value ns0:format="long">0</ns0:value>
+          </ns0:reset>
+          <ns0:field>
+            <ns0:name>weights</ns0:name>
+            <ns0:description>Bit 63 to 32 of weights</ns0:description>
+            <ns0:bitOffset>0</ns0:bitOffset>
+            <ns0:bitWidth ns0:format="long">32</ns0:bitWidth>
+            <ns0:access>write-only</ns0:access>
+            <ns0:writeValueConstraint>
+              <ns0:minimum>0</ns0:minimum>
+              <ns0:maximum>0</ns0:maximum>
+            </ns0:writeValueConstraint>
+            <ns0:testable ns0:testConstraint="unconstrained">false</ns0:testable>
+          </ns0:field>
+        </ns0:register>
+        <ns0:register>
+          <ns0:name>n_weights</ns0:name>
+          <ns0:displayName>n_weights</ns0:displayName>
+          <ns0:description>Data signal of n_weights</ns0:description>
+          <ns0:addressOffset>156</ns0:addressOffset>
+          <ns0:size ns0:format="long">32</ns0:size>
+          <ns0:access>write-only</ns0:access>
+          <ns0:reset>
+            <ns0:value ns0:format="long">0</ns0:value>
+          </ns0:reset>
+          <ns0:field>
+            <ns0:name>n_weights</ns0:name>
+            <ns0:description>Bit 31 to 0 of n_weights</ns0:description>
+            <ns0:bitOffset>0</ns0:bitOffset>
+            <ns0:bitWidth ns0:format="long">32</ns0:bitWidth>
+            <ns0:access>write-only</ns0:access>
+            <ns0:writeValueConstraint>
+              <ns0:minimum>0</ns0:minimum>
+              <ns0:maximum>0</ns0:maximum>
+            </ns0:writeValueConstraint>
+            <ns0:testable ns0:testConstraint="unconstrained">false</ns0:testable>
+          </ns0:field>
+        </ns0:register>
+        <ns0:register>
+          <ns0:name>abi_id</ns0:name>
+          <ns0:displayName>abi_id</ns0:displayName>
+          <ns0:description>Data signal of abi_id</ns0:description>
+          <ns0:addressOffset>176</ns0:addressOffset>
+          <ns0:size ns0:format="long">32</ns0:size>
+          <ns0:access>read-only</ns0:access>
+          <ns0:reset>
+            <ns0:value ns0:format="long">0</ns0:value>
+          </ns0:reset>
+          <ns0:field>
+            <ns0:name>abi_id</ns0:name>
+            <ns0:description>Bit 31 to 0 of abi_id</ns0:description>
+            <ns0:bitOffset>0</ns0:bitOffset>
+            <ns0:bitWidth ns0:format="long">32</ns0:bitWidth>
+            <ns0:access>read-only</ns0:access>
+            <ns0:writeValueConstraint>
+              <ns0:minimum>0</ns0:minimum>
+              <ns0:maximum>0</ns0:maximum>
+            </ns0:writeValueConstraint>
+            <ns0:readAction>modify</ns0:readAction>
+            <ns0:testable ns0:testConstraint="unconstrained">false</ns0:testable>
+          </ns0:field>
+        </ns0:register>
+        <ns0:register>
+          <ns0:name>abi_id_ctrl</ns0:name>
+          <ns0:displayName>abi_id_ctrl</ns0:displayName>
+          <ns0:description>Control signal of abi_id</ns0:description>
+          <ns0:addressOffset>180</ns0:addressOffset>
+          <ns0:size ns0:format="long">32</ns0:size>
+          <ns0:access>read-only</ns0:access>
+          <ns0:reset>
+            <ns0:value ns0:format="long">0</ns0:value>
+          </ns0:reset>
+          <ns0:field>
+            <ns0:name>abi_id_ap_vld</ns0:name>
+            <ns0:description>Control signal abi_id_ap_vld</ns0:description>
+            <ns0:bitOffset>0</ns0:bitOffset>
+            <ns0:bitWidth ns0:format="long">1</ns0:bitWidth>
+            <ns0:access>read-only</ns0:access>
+            <ns0:writeValueConstraint>
+              <ns0:minimum>0</ns0:minimum>
+              <ns0:maximum>0</ns0:maximum>
+            </ns0:writeValueConstraint>
+            <ns0:readAction>modify</ns0:readAction>
+            <ns0:testable ns0:testConstraint="unconstrained">false</ns0:testable>
+          </ns0:field>
+          <ns0:field>
+            <ns0:name>RESERVED</ns0:name>
+            <ns0:description>Reserved.  0s on read.</ns0:description>
+            <ns0:bitOffset>1</ns0:bitOffset>
+            <ns0:bitWidth ns0:format="long">31</ns0:bitWidth>
+            <ns0:access>read-only</ns0:access>
+            <ns0:writeValueConstraint>
+              <ns0:minimum>0</ns0:minimum>
+              <ns0:maximum>0</ns0:maximum>
+            </ns0:writeValueConstraint>
+            <ns0:readAction>modify</ns0:readAction>
+            <ns0:testable ns0:testConstraint="unconstrained">false</ns0:testable>
+          </ns0:field>
+        </ns0:register>
+        <ns0:register>
+          <ns0:name>Memory_scores</ns0:name>
+          <ns0:displayName>Memory_scores</ns0:displayName>
+          <ns0:description>Memory scores</ns0:description>
+          <ns0:addressOffset>64</ns0:addressOffset>
+          <ns0:size ns0:format="long">32</ns0:size>
+          <ns0:access>read-write</ns0:access>
+          <ns0:reset>
+            <ns0:value ns0:format="long">0</ns0:value>
+          </ns0:reset>
+        </ns0:register>
+      </ns0:addressBlock>
+    </ns0:memoryMap>
+  </ns0:memoryMaps>
+  <ns0:model>
+    <ns0:views>
+      <ns0:view>
+        <ns0:name>xilinx_verilogsynthesis</ns0:name>
+        <ns0:displayName>Verilog Synthesis</ns0:displayName>
+        <ns0:envIdentifier>verilogSource:vivado.xilinx.com:synthesis</ns0:envIdentifier>
+        <ns0:language>verilog</ns0:language>
+        <ns0:modelName>gesture_nn</ns0:modelName>
+        <ns0:fileSetRef>
+          <ns0:localName>xilinx_verilogsynthesis_view_fileset</ns0:localName>
+        </ns0:fileSetRef>
+        <ns0:parameters>
+          <ns0:parameter>
+            <ns0:name>viewChecksum</ns0:name>
+            <ns0:value>5ecdaa1d</ns0:value>
+          </ns0:parameter>
+        </ns0:parameters>
+      </ns0:view>
+      <ns0:view>
+        <ns0:name>xilinx_verilogbehavioralsimulation</ns0:name>
+        <ns0:displayName>Verilog Simulation</ns0:displayName>
+        <ns0:envIdentifier>verilogSource:vivado.xilinx.com:simulation</ns0:envIdentifier>
+        <ns0:language>verilog</ns0:language>
+        <ns0:modelName>gesture_nn</ns0:modelName>
+        <ns0:fileSetRef>
+          <ns0:localName>xilinx_verilogbehavioralsimulation_view_fileset</ns0:localName>
+        </ns0:fileSetRef>
+        <ns0:parameters>
+          <ns0:parameter>
+            <ns0:name>viewChecksum</ns0:name>
+            <ns0:value>90a4442a</ns0:value>
+          </ns0:parameter>
+        </ns0:parameters>
+      </ns0:view>
+      <ns0:view>
+        <ns0:name>xilinx_vhdlsynthesis</ns0:name>
+        <ns0:displayName>VHDL Synthesis</ns0:displayName>
+        <ns0:envIdentifier>vhdlSource:vivado.xilinx.com:synthesis</ns0:envIdentifier>
+        <ns0:language>vhdl</ns0:language>
+        <ns0:modelName>gesture_nn</ns0:modelName>
+        <ns0:fileSetRef>
+          <ns0:localName>xilinx_vhdlsynthesis_view_fileset</ns0:localName>
+        </ns0:fileSetRef>
+        <ns0:parameters>
+          <ns0:parameter>
+            <ns0:name>viewChecksum</ns0:name>
+            <ns0:value>54254a34</ns0:value>
+          </ns0:parameter>
+        </ns0:parameters>
+      </ns0:view>
+      <ns0:view>
+        <ns0:name>xilinx_vhdlbehavioralsimulation</ns0:name>
+        <ns0:displayName>VHDL Simulation</ns0:displayName>
+        <ns0:envIdentifier>vhdlSource:vivado.xilinx.com:simulation</ns0:envIdentifier>
+        <ns0:language>vhdl</ns0:language>
+        <ns0:modelName>gesture_nn</ns0:modelName>
+        <ns0:fileSetRef>
+          <ns0:localName>xilinx_vhdlbehavioralsimulation_view_fileset</ns0:localName>
+        </ns0:fileSetRef>
+        <ns0:parameters>
+          <ns0:parameter>
+            <ns0:name>viewChecksum</ns0:name>
+            <ns0:value>1016be23</ns0:value>
+          </ns0:parameter>
+        </ns0:parameters>
+      </ns0:view>
+      <ns0:view>
+        <ns0:name>xilinx_softwaredriver</ns0:name>
+        <ns0:displayName>Software Driver</ns0:displayName>
+        <ns0:envIdentifier>:vivado.xilinx.com:sw.driver</ns0:envIdentifier>
+        <ns0:fileSetRef>
+          <ns0:localName>xilinx_softwaredriver_view_fileset</ns0:localName>
+        </ns0:fileSetRef>
+        <ns0:parameters>
+          <ns0:parameter>
+            <ns0:name>viewChecksum</ns0:name>
+            <ns0:value>80b7001c</ns0:value>
+          </ns0:parameter>
+        </ns0:parameters>
+      </ns0:view>
+      <ns0:view>
+        <ns0:name>xilinx_documentation</ns0:name>
+        <ns0:displayName>Documentation</ns0:displayName>
+        <ns0:envIdentifier>:vivado.xilinx.com:docs.all</ns0:envIdentifier>
+        <ns0:fileSetRef>
+          <ns0:localName>xilinx_documentation_view_fileset</ns0:localName>
+        </ns0:fileSetRef>
+      </ns0:view>
+      <ns0:view>
+        <ns0:name>xilinx_miscfiles</ns0:name>
+        <ns0:displayName>Miscellaneous</ns0:displayName>
+        <ns0:envIdentifier>:vivado.xilinx.com:misc.files</ns0:envIdentifier>
+        <ns0:fileSetRef>
+          <ns0:localName>xilinx_miscfiles_view_fileset</ns0:localName>
+        </ns0:fileSetRef>
+        <ns0:parameters>
+          <ns0:parameter>
+            <ns0:name>viewChecksum</ns0:name>
+            <ns0:value>34797a57</ns0:value>
+          </ns0:parameter>
+        </ns0:parameters>
+      </ns0:view>
+      <ns0:view>
+        <ns0:name>xilinx_xpgui</ns0:name>
+        <ns0:displayName>UI Layout</ns0:displayName>
+        <ns0:envIdentifier>:vivado.xilinx.com:xgui.ui</ns0:envIdentifier>
+        <ns0:fileSetRef>
+          <ns0:localName>xilinx_xpgui_view_fileset</ns0:localName>
+        </ns0:fileSetRef>
+        <ns0:parameters>
+          <ns0:parameter>
+            <ns0:name>viewChecksum</ns0:name>
+            <ns0:value>c62dcb67</ns0:value>
+          </ns0:parameter>
+        </ns0:parameters>
+      </ns0:view>
+      <ns0:view>
+        <ns0:name>xilinx_utilityxitfiles</ns0:name>
+        <ns0:displayName>Utility XIT/TTCL</ns0:displayName>
+        <ns0:envIdentifier>:vivado.xilinx.com:xit.util</ns0:envIdentifier>
+        <ns0:fileSetRef>
+          <ns0:localName>xilinx_utilityxitfiles_view_fileset</ns0:localName>
+        </ns0:fileSetRef>
+        <ns0:parameters>
+          <ns0:parameter>
+            <ns0:name>viewChecksum</ns0:name>
+            <ns0:value>34797a57</ns0:value>
+          </ns0:parameter>
+        </ns0:parameters>
+      </ns0:view>
+    </ns0:views>
+    <ns0:ports>
+      <ns0:port>
+        <ns0:name>s_axi_CTRL_ARADDR</ns0:name>
+        <ns0:wire>
+          <ns0:direction>in</ns0:direction>
+          <ns0:vector>
+            <ns0:left ns0:format="long" ns0:resolve="dependent" ns0:dependency="(spirit:decode(id('MODELPARAM_VALUE.C_S_AXI_CTRL_ADDR_WIDTH')) - 1)">7</ns0:left>
+            <ns0:right ns0:format="long">0</ns0:right>
+          </ns0:vector>
+          <ns0:wireTypeDefs>
+            <ns0:wireTypeDef>
+              <ns0:typeName>std_logic_vector</ns0:typeName>
+              <ns0:viewNameRef>xilinx_verilogsynthesis</ns0:viewNameRef>
+              <ns0:viewNameRef>xilinx_verilogbehavioralsimulation</ns0:viewNameRef>
+            </ns0:wireTypeDef>
+          </ns0:wireTypeDefs>
+        </ns0:wire>
+      </ns0:port>
+      <ns0:port>
+        <ns0:name>s_axi_CTRL_ARREADY</ns0:name>
+        <ns0:wire>
+          <ns0:direction>out</ns0:direction>
+          <ns0:wireTypeDefs>
+            <ns0:wireTypeDef>
+              <ns0:typeName>std_logic</ns0:typeName>
+              <ns0:viewNameRef>xilinx_verilogsynthesis</ns0:viewNameRef>
+              <ns0:viewNameRef>xilinx_verilogbehavioralsimulation</ns0:viewNameRef>
+            </ns0:wireTypeDef>
+          </ns0:wireTypeDefs>
+        </ns0:wire>
+      </ns0:port>
+      <ns0:port>
+        <ns0:name>s_axi_CTRL_ARVALID</ns0:name>
+        <ns0:wire>
+          <ns0:direction>in</ns0:direction>
+          <ns0:wireTypeDefs>
+            <ns0:wireTypeDef>
+              <ns0:typeName>std_logic</ns0:typeName>
+              <ns0:viewNameRef>xilinx_verilogsynthesis</ns0:viewNameRef>
+              <ns0:viewNameRef>xilinx_verilogbehavioralsimulation</ns0:viewNameRef>
+            </ns0:wireTypeDef>
+          </ns0:wireTypeDefs>
+        </ns0:wire>
+      </ns0:port>
+      <ns0:port>
+        <ns0:name>s_axi_CTRL_AWADDR</ns0:name>
+        <ns0:wire>
+          <ns0:direction>in</ns0:direction>
+          <ns0:vector>
+            <ns0:left ns0:format="long" ns0:resolve="dependent" ns0:dependency="(spirit:decode(id('MODELPARAM_VALUE.C_S_AXI_CTRL_ADDR_WIDTH')) - 1)">7</ns0:left>
+            <ns0:right ns0:format="long">0</ns0:right>
+          </ns0:vector>
+          <ns0:wireTypeDefs>
+            <ns0:wireTypeDef>
+              <ns0:typeName>std_logic_vector</ns0:typeName>
+              <ns0:viewNameRef>xilinx_verilogsynthesis</ns0:viewNameRef>
+              <ns0:viewNameRef>xilinx_verilogbehavioralsimulation</ns0:viewNameRef>
+            </ns0:wireTypeDef>
+          </ns0:wireTypeDefs>
+        </ns0:wire>
+      </ns0:port>
+      <ns0:port>
+        <ns0:name>s_axi_CTRL_AWREADY</ns0:name>
+        <ns0:wire>
+          <ns0:direction>out</ns0:direction>
+          <ns0:wireTypeDefs>
+            <ns0:wireTypeDef>
+              <ns0:typeName>std_logic</ns0:typeName>
+              <ns0:viewNameRef>xilinx_verilogsynthesis</ns0:viewNameRef>
+              <ns0:viewNameRef>xilinx_verilogbehavioralsimulation</ns0:viewNameRef>
+            </ns0:wireTypeDef>
+          </ns0:wireTypeDefs>
+        </ns0:wire>
+      </ns0:port>
+      <ns0:port>
+        <ns0:name>s_axi_CTRL_AWVALID</ns0:name>
+        <ns0:wire>
+          <ns0:direction>in</ns0:direction>
+          <ns0:wireTypeDefs>
+            <ns0:wireTypeDef>
+              <ns0:typeName>std_logic</ns0:typeName>
+              <ns0:viewNameRef>xilinx_verilogsynthesis</ns0:viewNameRef>
+              <ns0:viewNameRef>xilinx_verilogbehavioralsimulation</ns0:viewNameRef>
+            </ns0:wireTypeDef>
+          </ns0:wireTypeDefs>
+        </ns0:wire>
+      </ns0:port>
+      <ns0:port>
+        <ns0:name>s_axi_CTRL_BREADY</ns0:name>
+        <ns0:wire>
+          <ns0:direction>in</ns0:direction>
+          <ns0:wireTypeDefs>
+            <ns0:wireTypeDef>
+              <ns0:typeName>std_logic</ns0:typeName>
+              <ns0:viewNameRef>xilinx_verilogsynthesis</ns0:viewNameRef>
+              <ns0:viewNameRef>xilinx_verilogbehavioralsimulation</ns0:viewNameRef>
+            </ns0:wireTypeDef>
+          </ns0:wireTypeDefs>
+        </ns0:wire>
+      </ns0:port>
+      <ns0:port>
+        <ns0:name>s_axi_CTRL_BRESP</ns0:name>
+        <ns0:wire>
+          <ns0:direction>out</ns0:direction>
+          <ns0:vector>
+            <ns0:left ns0:format="long">1</ns0:left>
+            <ns0:right ns0:format="long">0</ns0:right>
+          </ns0:vector>
+          <ns0:wireTypeDefs>
+            <ns0:wireTypeDef>
+              <ns0:typeName>std_logic_vector</ns0:typeName>
+              <ns0:viewNameRef>xilinx_verilogsynthesis</ns0:viewNameRef>
+              <ns0:viewNameRef>xilinx_verilogbehavioralsimulation</ns0:viewNameRef>
+            </ns0:wireTypeDef>
+          </ns0:wireTypeDefs>
+        </ns0:wire>
+      </ns0:port>
+      <ns0:port>
+        <ns0:name>s_axi_CTRL_BVALID</ns0:name>
+        <ns0:wire>
+          <ns0:direction>out</ns0:direction>
+          <ns0:wireTypeDefs>
+            <ns0:wireTypeDef>
+              <ns0:typeName>std_logic</ns0:typeName>
+              <ns0:viewNameRef>xilinx_verilogsynthesis</ns0:viewNameRef>
+              <ns0:viewNameRef>xilinx_verilogbehavioralsimulation</ns0:viewNameRef>
+            </ns0:wireTypeDef>
+          </ns0:wireTypeDefs>
+        </ns0:wire>
+      </ns0:port>
+      <ns0:port>
+        <ns0:name>s_axi_CTRL_RDATA</ns0:name>
+        <ns0:wire>
+          <ns0:direction>out</ns0:direction>
+          <ns0:vector>
+            <ns0:left ns0:format="long" ns0:resolve="dependent" ns0:dependency="(spirit:decode(id('MODELPARAM_VALUE.C_S_AXI_CTRL_DATA_WIDTH')) - 1)">31</ns0:left>
+            <ns0:right ns0:format="long">0</ns0:right>
+          </ns0:vector>
+          <ns0:wireTypeDefs>
+            <ns0:wireTypeDef>
+              <ns0:typeName>std_logic_vector</ns0:typeName>
+              <ns0:viewNameRef>xilinx_verilogsynthesis</ns0:viewNameRef>
+              <ns0:viewNameRef>xilinx_verilogbehavioralsimulation</ns0:viewNameRef>
+            </ns0:wireTypeDef>
+          </ns0:wireTypeDefs>
+        </ns0:wire>
+      </ns0:port>
+      <ns0:port>
+        <ns0:name>s_axi_CTRL_RREADY</ns0:name>
+        <ns0:wire>
+          <ns0:direction>in</ns0:direction>
+          <ns0:wireTypeDefs>
+            <ns0:wireTypeDef>
+              <ns0:typeName>std_logic</ns0:typeName>
+              <ns0:viewNameRef>xilinx_verilogsynthesis</ns0:viewNameRef>
+              <ns0:viewNameRef>xilinx_verilogbehavioralsimulation</ns0:viewNameRef>
+            </ns0:wireTypeDef>
+          </ns0:wireTypeDefs>
+        </ns0:wire>
+      </ns0:port>
+      <ns0:port>
+        <ns0:name>s_axi_CTRL_RRESP</ns0:name>
+        <ns0:wire>
+          <ns0:direction>out</ns0:direction>
+          <ns0:vector>
+            <ns0:left ns0:format="long">1</ns0:left>
+            <ns0:right ns0:format="long">0</ns0:right>
+          </ns0:vector>
+          <ns0:wireTypeDefs>
+            <ns0:wireTypeDef>
+              <ns0:typeName>std_logic_vector</ns0:typeName>
+              <ns0:viewNameRef>xilinx_verilogsynthesis</ns0:viewNameRef>
+              <ns0:viewNameRef>xilinx_verilogbehavioralsimulation</ns0:viewNameRef>
+            </ns0:wireTypeDef>
+          </ns0:wireTypeDefs>
+        </ns0:wire>
+      </ns0:port>
+      <ns0:port>
+        <ns0:name>s_axi_CTRL_RVALID</ns0:name>
+        <ns0:wire>
+          <ns0:direction>out</ns0:direction>
+          <ns0:wireTypeDefs>
+            <ns0:wireTypeDef>
+              <ns0:typeName>std_logic</ns0:typeName>
+              <ns0:viewNameRef>xilinx_verilogsynthesis</ns0:viewNameRef>
+              <ns0:viewNameRef>xilinx_verilogbehavioralsimulation</ns0:viewNameRef>
+            </ns0:wireTypeDef>
+          </ns0:wireTypeDefs>
+        </ns0:wire>
+      </ns0:port>
+      <ns0:port>
+        <ns0:name>s_axi_CTRL_WDATA</ns0:name>
+        <ns0:wire>
+          <ns0:direction>in</ns0:direction>
+          <ns0:vector>
+            <ns0:left ns0:format="long" ns0:resolve="dependent" ns0:dependency="(spirit:decode(id('MODELPARAM_VALUE.C_S_AXI_CTRL_DATA_WIDTH')) - 1)">31</ns0:left>
+            <ns0:right ns0:format="long">0</ns0:right>
+          </ns0:vector>
+          <ns0:wireTypeDefs>
+            <ns0:wireTypeDef>
+              <ns0:typeName>std_logic_vector</ns0:typeName>
+              <ns0:viewNameRef>xilinx_verilogsynthesis</ns0:viewNameRef>
+              <ns0:viewNameRef>xilinx_verilogbehavioralsimulation</ns0:viewNameRef>
+            </ns0:wireTypeDef>
+          </ns0:wireTypeDefs>
+        </ns0:wire>
+      </ns0:port>
+      <ns0:port>
+        <ns0:name>s_axi_CTRL_WREADY</ns0:name>
+        <ns0:wire>
+          <ns0:direction>out</ns0:direction>
+          <ns0:wireTypeDefs>
+            <ns0:wireTypeDef>
+              <ns0:typeName>std_logic</ns0:typeName>
+              <ns0:viewNameRef>xilinx_verilogsynthesis</ns0:viewNameRef>
+              <ns0:viewNameRef>xilinx_verilogbehavioralsimulation</ns0:viewNameRef>
+            </ns0:wireTypeDef>
+          </ns0:wireTypeDefs>
+        </ns0:wire>
+      </ns0:port>
+      <ns0:port>
+        <ns0:name>s_axi_CTRL_WSTRB</ns0:name>
+        <ns0:wire>
+          <ns0:direction>in</ns0:direction>
+          <ns0:vector>
+            <ns0:left ns0:format="long" ns0:resolve="dependent" ns0:dependency="((spirit:decode(id('MODELPARAM_VALUE.C_S_AXI_CTRL_DATA_WIDTH')) div 8) - 1)">3</ns0:left>
+            <ns0:right ns0:format="long">0</ns0:right>
+          </ns0:vector>
+          <ns0:wireTypeDefs>
+            <ns0:wireTypeDef>
+              <ns0:typeName>std_logic_vector</ns0:typeName>
+              <ns0:viewNameRef>xilinx_verilogsynthesis</ns0:viewNameRef>
+              <ns0:viewNameRef>xilinx_verilogbehavioralsimulation</ns0:viewNameRef>
+            </ns0:wireTypeDef>
+          </ns0:wireTypeDefs>
+        </ns0:wire>
+      </ns0:port>
+      <ns0:port>
+        <ns0:name>s_axi_CTRL_WVALID</ns0:name>
+        <ns0:wire>
+          <ns0:direction>in</ns0:direction>
+          <ns0:wireTypeDefs>
+            <ns0:wireTypeDef>
+              <ns0:typeName>std_logic</ns0:typeName>
+              <ns0:viewNameRef>xilinx_verilogsynthesis</ns0:viewNameRef>
+              <ns0:viewNameRef>xilinx_verilogbehavioralsimulation</ns0:viewNameRef>
+            </ns0:wireTypeDef>
+          </ns0:wireTypeDefs>
+        </ns0:wire>
+      </ns0:port>
+      <ns0:port>
+        <ns0:name>ap_clk</ns0:name>
+        <ns0:wire>
+          <ns0:direction>in</ns0:direction>
+          <ns0:wireTypeDefs>
+            <ns0:wireTypeDef>
+              <ns0:typeName>std_logic</ns0:typeName>
+              <ns0:viewNameRef>xilinx_verilogsynthesis</ns0:viewNameRef>
+              <ns0:viewNameRef>xilinx_verilogbehavioralsimulation</ns0:viewNameRef>
+            </ns0:wireTypeDef>
+          </ns0:wireTypeDefs>
+        </ns0:wire>
+      </ns0:port>
+      <ns0:port>
+        <ns0:name>ap_rst_n</ns0:name>
+        <ns0:wire>
+          <ns0:direction>in</ns0:direction>
+          <ns0:wireTypeDefs>
+            <ns0:wireTypeDef>
+              <ns0:typeName>std_logic</ns0:typeName>
+              <ns0:viewNameRef>xilinx_verilogsynthesis</ns0:viewNameRef>
+              <ns0:viewNameRef>xilinx_verilogbehavioralsimulation</ns0:viewNameRef>
+            </ns0:wireTypeDef>
+          </ns0:wireTypeDefs>
+        </ns0:wire>
+      </ns0:port>
+      <ns0:port>
+        <ns0:name>interrupt</ns0:name>
+        <ns0:wire>
+          <ns0:direction>out</ns0:direction>
+          <ns0:wireTypeDefs>
+            <ns0:wireTypeDef>
+              <ns0:typeName>std_logic</ns0:typeName>
+              <ns0:viewNameRef>xilinx_verilogsynthesis</ns0:viewNameRef>
+              <ns0:viewNameRef>xilinx_verilogbehavioralsimulation</ns0:viewNameRef>
+            </ns0:wireTypeDef>
+          </ns0:wireTypeDefs>
+        </ns0:wire>
+      </ns0:port>
+      <ns0:port>
+        <ns0:name>m_axi_gmem_ARADDR</ns0:name>
+        <ns0:wire>
+          <ns0:direction>out</ns0:direction>
+          <ns0:vector>
+            <ns0:left ns0:format="long" ns0:resolve="dependent" ns0:dependency="(spirit:decode(id('MODELPARAM_VALUE.C_M_AXI_GMEM_ADDR_WIDTH')) - 1)">63</ns0:left>
+            <ns0:right ns0:format="long">0</ns0:right>
+          </ns0:vector>
+          <ns0:wireTypeDefs>
+            <ns0:wireTypeDef>
+              <ns0:typeName>std_logic_vector</ns0:typeName>
+              <ns0:viewNameRef>xilinx_verilogsynthesis</ns0:viewNameRef>
+              <ns0:viewNameRef>xilinx_verilogbehavioralsimulation</ns0:viewNameRef>
+            </ns0:wireTypeDef>
+          </ns0:wireTypeDefs>
+        </ns0:wire>
+      </ns0:port>
+      <ns0:port>
+        <ns0:name>m_axi_gmem_ARBURST</ns0:name>
+        <ns0:wire>
+          <ns0:direction>out</ns0:direction>
+          <ns0:vector>
+            <ns0:left ns0:format="long">1</ns0:left>
+            <ns0:right ns0:format="long">0</ns0:right>
+          </ns0:vector>
+          <ns0:wireTypeDefs>
+            <ns0:wireTypeDef>
+              <ns0:typeName>std_logic_vector</ns0:typeName>
+              <ns0:viewNameRef>xilinx_verilogsynthesis</ns0:viewNameRef>
+              <ns0:viewNameRef>xilinx_verilogbehavioralsimulation</ns0:viewNameRef>
+            </ns0:wireTypeDef>
+          </ns0:wireTypeDefs>
+        </ns0:wire>
+      </ns0:port>
+      <ns0:port>
+        <ns0:name>m_axi_gmem_ARCACHE</ns0:name>
+        <ns0:wire>
+          <ns0:direction>out</ns0:direction>
+          <ns0:vector>
+            <ns0:left ns0:format="long">3</ns0:left>
+            <ns0:right ns0:format="long">0</ns0:right>
+          </ns0:vector>
+          <ns0:wireTypeDefs>
+            <ns0:wireTypeDef>
+              <ns0:typeName>std_logic_vector</ns0:typeName>
+              <ns0:viewNameRef>xilinx_verilogsynthesis</ns0:viewNameRef>
+              <ns0:viewNameRef>xilinx_verilogbehavioralsimulation</ns0:viewNameRef>
+            </ns0:wireTypeDef>
+          </ns0:wireTypeDefs>
+        </ns0:wire>
+      </ns0:port>
+      <ns0:port>
+        <ns0:name>m_axi_gmem_ARID</ns0:name>
+        <ns0:wire>
+          <ns0:direction>out</ns0:direction>
+          <ns0:vector>
+            <ns0:left ns0:format="long" ns0:resolve="dependent" ns0:dependency="(spirit:decode(id('MODELPARAM_VALUE.C_M_AXI_GMEM_ID_WIDTH')) - 1)">0</ns0:left>
+            <ns0:right ns0:format="long">0</ns0:right>
+          </ns0:vector>
+          <ns0:wireTypeDefs>
+            <ns0:wireTypeDef>
+              <ns0:typeName>std_logic_vector</ns0:typeName>
+              <ns0:viewNameRef>xilinx_verilogsynthesis</ns0:viewNameRef>
+              <ns0:viewNameRef>xilinx_verilogbehavioralsimulation</ns0:viewNameRef>
+            </ns0:wireTypeDef>
+          </ns0:wireTypeDefs>
+        </ns0:wire>
+        <ns0:vendorExtensions>
+          <ns1:portInfo>
+            <ns1:enablement>
+              <ns1:isEnabled ns1:resolve="dependent" ns1:id="PORT_ENABLEMENT.m_axi_gmem_ARID" ns1:dependency="(spirit:decode(id('PARAM_VALUE.C_M_AXI_GMEM_ENABLE_ID_PORTS')) = 1)">true</ns1:isEnabled>
+            </ns1:enablement>
+          </ns1:portInfo>
+        </ns0:vendorExtensions>
+      </ns0:port>
+      <ns0:port>
+        <ns0:name>m_axi_gmem_ARLEN</ns0:name>
+        <ns0:wire>
+          <ns0:direction>out</ns0:direction>
+          <ns0:vector>
+            <ns0:left ns0:format="long">7</ns0:left>
+            <ns0:right ns0:format="long">0</ns0:right>
+          </ns0:vector>
+          <ns0:wireTypeDefs>
+            <ns0:wireTypeDef>
+              <ns0:typeName>std_logic_vector</ns0:typeName>
+              <ns0:viewNameRef>xilinx_verilogsynthesis</ns0:viewNameRef>
+              <ns0:viewNameRef>xilinx_verilogbehavioralsimulation</ns0:viewNameRef>
+            </ns0:wireTypeDef>
+          </ns0:wireTypeDefs>
+        </ns0:wire>
+      </ns0:port>
+      <ns0:port>
+        <ns0:name>m_axi_gmem_ARLOCK</ns0:name>
+        <ns0:wire>
+          <ns0:direction>out</ns0:direction>
+          <ns0:vector>
+            <ns0:left ns0:format="long">1</ns0:left>
+            <ns0:right ns0:format="long">0</ns0:right>
+          </ns0:vector>
+          <ns0:wireTypeDefs>
+            <ns0:wireTypeDef>
+              <ns0:typeName>std_logic_vector</ns0:typeName>
+              <ns0:viewNameRef>xilinx_verilogsynthesis</ns0:viewNameRef>
+              <ns0:viewNameRef>xilinx_verilogbehavioralsimulation</ns0:viewNameRef>
+            </ns0:wireTypeDef>
+          </ns0:wireTypeDefs>
+        </ns0:wire>
+      </ns0:port>
+      <ns0:port>
+        <ns0:name>m_axi_gmem_ARPROT</ns0:name>
+        <ns0:wire>
+          <ns0:direction>out</ns0:direction>
+          <ns0:vector>
+            <ns0:left ns0:format="long">2</ns0:left>
+            <ns0:right ns0:format="long">0</ns0:right>
+          </ns0:vector>
+          <ns0:wireTypeDefs>
+            <ns0:wireTypeDef>
+              <ns0:typeName>std_logic_vector</ns0:typeName>
+              <ns0:viewNameRef>xilinx_verilogsynthesis</ns0:viewNameRef>
+              <ns0:viewNameRef>xilinx_verilogbehavioralsimulation</ns0:viewNameRef>
+            </ns0:wireTypeDef>
+          </ns0:wireTypeDefs>
+        </ns0:wire>
+      </ns0:port>
+      <ns0:port>
+        <ns0:name>m_axi_gmem_ARQOS</ns0:name>
+        <ns0:wire>
+          <ns0:direction>out</ns0:direction>
+          <ns0:vector>
+            <ns0:left ns0:format="long">3</ns0:left>
+            <ns0:right ns0:format="long">0</ns0:right>
+          </ns0:vector>
+          <ns0:wireTypeDefs>
+            <ns0:wireTypeDef>
+              <ns0:typeName>std_logic_vector</ns0:typeName>
+              <ns0:viewNameRef>xilinx_verilogsynthesis</ns0:viewNameRef>
+              <ns0:viewNameRef>xilinx_verilogbehavioralsimulation</ns0:viewNameRef>
+            </ns0:wireTypeDef>
+          </ns0:wireTypeDefs>
+        </ns0:wire>
+      </ns0:port>
+      <ns0:port>
+        <ns0:name>m_axi_gmem_ARREADY</ns0:name>
+        <ns0:wire>
+          <ns0:direction>in</ns0:direction>
+          <ns0:wireTypeDefs>
+            <ns0:wireTypeDef>
+              <ns0:typeName>std_logic</ns0:typeName>
+              <ns0:viewNameRef>xilinx_verilogsynthesis</ns0:viewNameRef>
+              <ns0:viewNameRef>xilinx_verilogbehavioralsimulation</ns0:viewNameRef>
+            </ns0:wireTypeDef>
+          </ns0:wireTypeDefs>
+        </ns0:wire>
+      </ns0:port>
+      <ns0:port>
+        <ns0:name>m_axi_gmem_ARREGION</ns0:name>
+        <ns0:wire>
+          <ns0:direction>out</ns0:direction>
+          <ns0:vector>
+            <ns0:left ns0:format="long">3</ns0:left>
+            <ns0:right ns0:format="long">0</ns0:right>
+          </ns0:vector>
+          <ns0:wireTypeDefs>
+            <ns0:wireTypeDef>
+              <ns0:typeName>std_logic_vector</ns0:typeName>
+              <ns0:viewNameRef>xilinx_verilogsynthesis</ns0:viewNameRef>
+              <ns0:viewNameRef>xilinx_verilogbehavioralsimulation</ns0:viewNameRef>
+            </ns0:wireTypeDef>
+          </ns0:wireTypeDefs>
+        </ns0:wire>
+      </ns0:port>
+      <ns0:port>
+        <ns0:name>m_axi_gmem_ARSIZE</ns0:name>
+        <ns0:wire>
+          <ns0:direction>out</ns0:direction>
+          <ns0:vector>
+            <ns0:left ns0:format="long">2</ns0:left>
+            <ns0:right ns0:format="long">0</ns0:right>
+          </ns0:vector>
+          <ns0:wireTypeDefs>
+            <ns0:wireTypeDef>
+              <ns0:typeName>std_logic_vector</ns0:typeName>
+              <ns0:viewNameRef>xilinx_verilogsynthesis</ns0:viewNameRef>
+              <ns0:viewNameRef>xilinx_verilogbehavioralsimulation</ns0:viewNameRef>
+            </ns0:wireTypeDef>
+          </ns0:wireTypeDefs>
+        </ns0:wire>
+      </ns0:port>
+      <ns0:port>
+        <ns0:name>m_axi_gmem_ARUSER</ns0:name>
+        <ns0:wire>
+          <ns0:direction>out</ns0:direction>
+          <ns0:vector>
+            <ns0:left ns0:format="long" ns0:resolve="dependent" ns0:dependency="(spirit:decode(id('MODELPARAM_VALUE.C_M_AXI_GMEM_ARUSER_WIDTH')) - 1)">0</ns0:left>
+            <ns0:right ns0:format="long">0</ns0:right>
+          </ns0:vector>
+          <ns0:wireTypeDefs>
+            <ns0:wireTypeDef>
+              <ns0:typeName>std_logic_vector</ns0:typeName>
+              <ns0:viewNameRef>xilinx_verilogsynthesis</ns0:viewNameRef>
+              <ns0:viewNameRef>xilinx_verilogbehavioralsimulation</ns0:viewNameRef>
+            </ns0:wireTypeDef>
+          </ns0:wireTypeDefs>
+        </ns0:wire>
+        <ns0:vendorExtensions>
+          <ns1:portInfo>
+            <ns1:enablement>
+              <ns1:isEnabled ns1:resolve="dependent" ns1:id="PORT_ENABLEMENT.m_axi_gmem_ARUSER" ns1:dependency="(spirit:decode(id('PARAM_VALUE.C_M_AXI_GMEM_ENABLE_USER_PORTS')) = 1)">false</ns1:isEnabled>
+            </ns1:enablement>
+          </ns1:portInfo>
+        </ns0:vendorExtensions>
+      </ns0:port>
+      <ns0:port>
+        <ns0:name>m_axi_gmem_ARVALID</ns0:name>
+        <ns0:wire>
+          <ns0:direction>out</ns0:direction>
+          <ns0:wireTypeDefs>
+            <ns0:wireTypeDef>
+              <ns0:typeName>std_logic</ns0:typeName>
+              <ns0:viewNameRef>xilinx_verilogsynthesis</ns0:viewNameRef>
+              <ns0:viewNameRef>xilinx_verilogbehavioralsimulation</ns0:viewNameRef>
+            </ns0:wireTypeDef>
+          </ns0:wireTypeDefs>
+        </ns0:wire>
+      </ns0:port>
+      <ns0:port>
+        <ns0:name>m_axi_gmem_AWADDR</ns0:name>
+        <ns0:wire>
+          <ns0:direction>out</ns0:direction>
+          <ns0:vector>
+            <ns0:left ns0:format="long" ns0:resolve="dependent" ns0:dependency="(spirit:decode(id('MODELPARAM_VALUE.C_M_AXI_GMEM_ADDR_WIDTH')) - 1)">63</ns0:left>
+            <ns0:right ns0:format="long">0</ns0:right>
+          </ns0:vector>
+          <ns0:wireTypeDefs>
+            <ns0:wireTypeDef>
+              <ns0:typeName>std_logic_vector</ns0:typeName>
+              <ns0:viewNameRef>xilinx_verilogsynthesis</ns0:viewNameRef>
+              <ns0:viewNameRef>xilinx_verilogbehavioralsimulation</ns0:viewNameRef>
+            </ns0:wireTypeDef>
+          </ns0:wireTypeDefs>
+        </ns0:wire>
+      </ns0:port>
+      <ns0:port>
+        <ns0:name>m_axi_gmem_AWBURST</ns0:name>
+        <ns0:wire>
+          <ns0:direction>out</ns0:direction>
+          <ns0:vector>
+            <ns0:left ns0:format="long">1</ns0:left>
+            <ns0:right ns0:format="long">0</ns0:right>
+          </ns0:vector>
+          <ns0:wireTypeDefs>
+            <ns0:wireTypeDef>
+              <ns0:typeName>std_logic_vector</ns0:typeName>
+              <ns0:viewNameRef>xilinx_verilogsynthesis</ns0:viewNameRef>
+              <ns0:viewNameRef>xilinx_verilogbehavioralsimulation</ns0:viewNameRef>
+            </ns0:wireTypeDef>
+          </ns0:wireTypeDefs>
+        </ns0:wire>
+      </ns0:port>
+      <ns0:port>
+        <ns0:name>m_axi_gmem_AWCACHE</ns0:name>
+        <ns0:wire>
+          <ns0:direction>out</ns0:direction>
+          <ns0:vector>
+            <ns0:left ns0:format="long">3</ns0:left>
+            <ns0:right ns0:format="long">0</ns0:right>
+          </ns0:vector>
+          <ns0:wireTypeDefs>
+            <ns0:wireTypeDef>
+              <ns0:typeName>std_logic_vector</ns0:typeName>
+              <ns0:viewNameRef>xilinx_verilogsynthesis</ns0:viewNameRef>
+              <ns0:viewNameRef>xilinx_verilogbehavioralsimulation</ns0:viewNameRef>
+            </ns0:wireTypeDef>
+          </ns0:wireTypeDefs>
+        </ns0:wire>
+      </ns0:port>
+      <ns0:port>
+        <ns0:name>m_axi_gmem_AWID</ns0:name>
+        <ns0:wire>
+          <ns0:direction>out</ns0:direction>
+          <ns0:vector>
+            <ns0:left ns0:format="long" ns0:resolve="dependent" ns0:dependency="(spirit:decode(id('MODELPARAM_VALUE.C_M_AXI_GMEM_ID_WIDTH')) - 1)">0</ns0:left>
+            <ns0:right ns0:format="long">0</ns0:right>
+          </ns0:vector>
+          <ns0:wireTypeDefs>
+            <ns0:wireTypeDef>
+              <ns0:typeName>std_logic_vector</ns0:typeName>
+              <ns0:viewNameRef>xilinx_verilogsynthesis</ns0:viewNameRef>
+              <ns0:viewNameRef>xilinx_verilogbehavioralsimulation</ns0:viewNameRef>
+            </ns0:wireTypeDef>
+          </ns0:wireTypeDefs>
+        </ns0:wire>
+        <ns0:vendorExtensions>
+          <ns1:portInfo>
+            <ns1:enablement>
+              <ns1:isEnabled ns1:resolve="dependent" ns1:id="PORT_ENABLEMENT.m_axi_gmem_AWID" ns1:dependency="(spirit:decode(id('PARAM_VALUE.C_M_AXI_GMEM_ENABLE_ID_PORTS')) = 1)">true</ns1:isEnabled>
+            </ns1:enablement>
+          </ns1:portInfo>
+        </ns0:vendorExtensions>
+      </ns0:port>
+      <ns0:port>
+        <ns0:name>m_axi_gmem_AWLEN</ns0:name>
+        <ns0:wire>
+          <ns0:direction>out</ns0:direction>
+          <ns0:vector>
+            <ns0:left ns0:format="long">7</ns0:left>
+            <ns0:right ns0:format="long">0</ns0:right>
+          </ns0:vector>
+          <ns0:wireTypeDefs>
+            <ns0:wireTypeDef>
+              <ns0:typeName>std_logic_vector</ns0:typeName>
+              <ns0:viewNameRef>xilinx_verilogsynthesis</ns0:viewNameRef>
+              <ns0:viewNameRef>xilinx_verilogbehavioralsimulation</ns0:viewNameRef>
+            </ns0:wireTypeDef>
+          </ns0:wireTypeDefs>
+        </ns0:wire>
+      </ns0:port>
+      <ns0:port>
+        <ns0:name>m_axi_gmem_AWLOCK</ns0:name>
+        <ns0:wire>
+          <ns0:direction>out</ns0:direction>
+          <ns0:vector>
+            <ns0:left ns0:format="long">1</ns0:left>
+            <ns0:right ns0:format="long">0</ns0:right>
+          </ns0:vector>
+          <ns0:wireTypeDefs>
+            <ns0:wireTypeDef>
+              <ns0:typeName>std_logic_vector</ns0:typeName>
+              <ns0:viewNameRef>xilinx_verilogsynthesis</ns0:viewNameRef>
+              <ns0:viewNameRef>xilinx_verilogbehavioralsimulation</ns0:viewNameRef>
+            </ns0:wireTypeDef>
+          </ns0:wireTypeDefs>
+        </ns0:wire>
+      </ns0:port>
+      <ns0:port>
+        <ns0:name>m_axi_gmem_AWPROT</ns0:name>
+        <ns0:wire>
+          <ns0:direction>out</ns0:direction>
+          <ns0:vector>
+            <ns0:left ns0:format="long">2</ns0:left>
+            <ns0:right ns0:format="long">0</ns0:right>
+          </ns0:vector>
+          <ns0:wireTypeDefs>
+            <ns0:wireTypeDef>
+              <ns0:typeName>std_logic_vector</ns0:typeName>
+              <ns0:viewNameRef>xilinx_verilogsynthesis</ns0:viewNameRef>
+              <ns0:viewNameRef>xilinx_verilogbehavioralsimulation</ns0:viewNameRef>
+            </ns0:wireTypeDef>
+          </ns0:wireTypeDefs>
+        </ns0:wire>
+      </ns0:port>
+      <ns0:port>
+        <ns0:name>m_axi_gmem_AWQOS</ns0:name>
+        <ns0:wire>
+          <ns0:direction>out</ns0:direction>
+          <ns0:vector>
+            <ns0:left ns0:format="long">3</ns0:left>
+            <ns0:right ns0:format="long">0</ns0:right>
+          </ns0:vector>
+          <ns0:wireTypeDefs>
+            <ns0:wireTypeDef>
+              <ns0:typeName>std_logic_vector</ns0:typeName>
+              <ns0:viewNameRef>xilinx_verilogsynthesis</ns0:viewNameRef>
+              <ns0:viewNameRef>xilinx_verilogbehavioralsimulation</ns0:viewNameRef>
+            </ns0:wireTypeDef>
+          </ns0:wireTypeDefs>
+        </ns0:wire>
+      </ns0:port>
+      <ns0:port>
+        <ns0:name>m_axi_gmem_AWREADY</ns0:name>
+        <ns0:wire>
+          <ns0:direction>in</ns0:direction>
+          <ns0:wireTypeDefs>
+            <ns0:wireTypeDef>
+              <ns0:typeName>std_logic</ns0:typeName>
+              <ns0:viewNameRef>xilinx_verilogsynthesis</ns0:viewNameRef>
+              <ns0:viewNameRef>xilinx_verilogbehavioralsimulation</ns0:viewNameRef>
+            </ns0:wireTypeDef>
+          </ns0:wireTypeDefs>
+        </ns0:wire>
+      </ns0:port>
+      <ns0:port>
+        <ns0:name>m_axi_gmem_AWREGION</ns0:name>
+        <ns0:wire>
+          <ns0:direction>out</ns0:direction>
+          <ns0:vector>
+            <ns0:left ns0:format="long">3</ns0:left>
+            <ns0:right ns0:format="long">0</ns0:right>
+          </ns0:vector>
+          <ns0:wireTypeDefs>
+            <ns0:wireTypeDef>
+              <ns0:typeName>std_logic_vector</ns0:typeName>
+              <ns0:viewNameRef>xilinx_verilogsynthesis</ns0:viewNameRef>
+              <ns0:viewNameRef>xilinx_verilogbehavioralsimulation</ns0:viewNameRef>
+            </ns0:wireTypeDef>
+          </ns0:wireTypeDefs>
+        </ns0:wire>
+      </ns0:port>
+      <ns0:port>
+        <ns0:name>m_axi_gmem_AWSIZE</ns0:name>
+        <ns0:wire>
+          <ns0:direction>out</ns0:direction>
+          <ns0:vector>
+            <ns0:left ns0:format="long">2</ns0:left>
+            <ns0:right ns0:format="long">0</ns0:right>
+          </ns0:vector>
+          <ns0:wireTypeDefs>
+            <ns0:wireTypeDef>
+              <ns0:typeName>std_logic_vector</ns0:typeName>
+              <ns0:viewNameRef>xilinx_verilogsynthesis</ns0:viewNameRef>
+              <ns0:viewNameRef>xilinx_verilogbehavioralsimulation</ns0:viewNameRef>
+            </ns0:wireTypeDef>
+          </ns0:wireTypeDefs>
+        </ns0:wire>
+      </ns0:port>
+      <ns0:port>
+        <ns0:name>m_axi_gmem_AWUSER</ns0:name>
+        <ns0:wire>
+          <ns0:direction>out</ns0:direction>
+          <ns0:vector>
+            <ns0:left ns0:format="long" ns0:resolve="dependent" ns0:dependency="(spirit:decode(id('MODELPARAM_VALUE.C_M_AXI_GMEM_AWUSER_WIDTH')) - 1)">0</ns0:left>
+            <ns0:right ns0:format="long">0</ns0:right>
+          </ns0:vector>
+          <ns0:wireTypeDefs>
+            <ns0:wireTypeDef>
+              <ns0:typeName>std_logic_vector</ns0:typeName>
+              <ns0:viewNameRef>xilinx_verilogsynthesis</ns0:viewNameRef>
+              <ns0:viewNameRef>xilinx_verilogbehavioralsimulation</ns0:viewNameRef>
+            </ns0:wireTypeDef>
+          </ns0:wireTypeDefs>
+        </ns0:wire>
+        <ns0:vendorExtensions>
+          <ns1:portInfo>
+            <ns1:enablement>
+              <ns1:isEnabled ns1:resolve="dependent" ns1:id="PORT_ENABLEMENT.m_axi_gmem_AWUSER" ns1:dependency="(spirit:decode(id('PARAM_VALUE.C_M_AXI_GMEM_ENABLE_USER_PORTS')) = 1)">false</ns1:isEnabled>
+            </ns1:enablement>
+          </ns1:portInfo>
+        </ns0:vendorExtensions>
+      </ns0:port>
+      <ns0:port>
+        <ns0:name>m_axi_gmem_AWVALID</ns0:name>
+        <ns0:wire>
+          <ns0:direction>out</ns0:direction>
+          <ns0:wireTypeDefs>
+            <ns0:wireTypeDef>
+              <ns0:typeName>std_logic</ns0:typeName>
+              <ns0:viewNameRef>xilinx_verilogsynthesis</ns0:viewNameRef>
+              <ns0:viewNameRef>xilinx_verilogbehavioralsimulation</ns0:viewNameRef>
+            </ns0:wireTypeDef>
+          </ns0:wireTypeDefs>
+        </ns0:wire>
+      </ns0:port>
+      <ns0:port>
+        <ns0:name>m_axi_gmem_BID</ns0:name>
+        <ns0:wire>
+          <ns0:direction>in</ns0:direction>
+          <ns0:vector>
+            <ns0:left ns0:format="long" ns0:resolve="dependent" ns0:dependency="(spirit:decode(id('MODELPARAM_VALUE.C_M_AXI_GMEM_ID_WIDTH')) - 1)">0</ns0:left>
+            <ns0:right ns0:format="long">0</ns0:right>
+          </ns0:vector>
+          <ns0:wireTypeDefs>
+            <ns0:wireTypeDef>
+              <ns0:typeName>std_logic_vector</ns0:typeName>
+              <ns0:viewNameRef>xilinx_verilogsynthesis</ns0:viewNameRef>
+              <ns0:viewNameRef>xilinx_verilogbehavioralsimulation</ns0:viewNameRef>
+            </ns0:wireTypeDef>
+          </ns0:wireTypeDefs>
+        </ns0:wire>
+        <ns0:vendorExtensions>
+          <ns1:portInfo>
+            <ns1:enablement>
+              <ns1:isEnabled ns1:resolve="dependent" ns1:id="PORT_ENABLEMENT.m_axi_gmem_BID" ns1:dependency="(spirit:decode(id('PARAM_VALUE.C_M_AXI_GMEM_ENABLE_ID_PORTS')) = 1)">true</ns1:isEnabled>
+            </ns1:enablement>
+          </ns1:portInfo>
+        </ns0:vendorExtensions>
+      </ns0:port>
+      <ns0:port>
+        <ns0:name>m_axi_gmem_BREADY</ns0:name>
+        <ns0:wire>
+          <ns0:direction>out</ns0:direction>
+          <ns0:wireTypeDefs>
+            <ns0:wireTypeDef>
+              <ns0:typeName>std_logic</ns0:typeName>
+              <ns0:viewNameRef>xilinx_verilogsynthesis</ns0:viewNameRef>
+              <ns0:viewNameRef>xilinx_verilogbehavioralsimulation</ns0:viewNameRef>
+            </ns0:wireTypeDef>
+          </ns0:wireTypeDefs>
+        </ns0:wire>
+      </ns0:port>
+      <ns0:port>
+        <ns0:name>m_axi_gmem_BRESP</ns0:name>
+        <ns0:wire>
+          <ns0:direction>in</ns0:direction>
+          <ns0:vector>
+            <ns0:left ns0:format="long">1</ns0:left>
+            <ns0:right ns0:format="long">0</ns0:right>
+          </ns0:vector>
+          <ns0:wireTypeDefs>
+            <ns0:wireTypeDef>
+              <ns0:typeName>std_logic_vector</ns0:typeName>
+              <ns0:viewNameRef>xilinx_verilogsynthesis</ns0:viewNameRef>
+              <ns0:viewNameRef>xilinx_verilogbehavioralsimulation</ns0:viewNameRef>
+            </ns0:wireTypeDef>
+          </ns0:wireTypeDefs>
+        </ns0:wire>
+      </ns0:port>
+      <ns0:port>
+        <ns0:name>m_axi_gmem_BUSER</ns0:name>
+        <ns0:wire>
+          <ns0:direction>in</ns0:direction>
+          <ns0:vector>
+            <ns0:left ns0:format="long" ns0:resolve="dependent" ns0:dependency="(spirit:decode(id('MODELPARAM_VALUE.C_M_AXI_GMEM_BUSER_WIDTH')) - 1)">0</ns0:left>
+            <ns0:right ns0:format="long">0</ns0:right>
+          </ns0:vector>
+          <ns0:wireTypeDefs>
+            <ns0:wireTypeDef>
+              <ns0:typeName>std_logic_vector</ns0:typeName>
+              <ns0:viewNameRef>xilinx_verilogsynthesis</ns0:viewNameRef>
+              <ns0:viewNameRef>xilinx_verilogbehavioralsimulation</ns0:viewNameRef>
+            </ns0:wireTypeDef>
+          </ns0:wireTypeDefs>
+          <ns0:driver>
+            <ns0:defaultValue ns0:format="long">0</ns0:defaultValue>
+          </ns0:driver>
+        </ns0:wire>
+        <ns0:vendorExtensions>
+          <ns1:portInfo>
+            <ns1:enablement>
+              <ns1:isEnabled ns1:resolve="dependent" ns1:id="PORT_ENABLEMENT.m_axi_gmem_BUSER" ns1:dependency="(spirit:decode(id('PARAM_VALUE.C_M_AXI_GMEM_ENABLE_USER_PORTS')) = 1)">false</ns1:isEnabled>
+            </ns1:enablement>
+          </ns1:portInfo>
+        </ns0:vendorExtensions>
+      </ns0:port>
+      <ns0:port>
+        <ns0:name>m_axi_gmem_BVALID</ns0:name>
+        <ns0:wire>
+          <ns0:direction>in</ns0:direction>
+          <ns0:wireTypeDefs>
+            <ns0:wireTypeDef>
+              <ns0:typeName>std_logic</ns0:typeName>
+              <ns0:viewNameRef>xilinx_verilogsynthesis</ns0:viewNameRef>
+              <ns0:viewNameRef>xilinx_verilogbehavioralsimulation</ns0:viewNameRef>
+            </ns0:wireTypeDef>
+          </ns0:wireTypeDefs>
+        </ns0:wire>
+      </ns0:port>
+      <ns0:port>
+        <ns0:name>m_axi_gmem_RDATA</ns0:name>
+        <ns0:wire>
+          <ns0:direction>in</ns0:direction>
+          <ns0:vector>
+            <ns0:left ns0:format="long" ns0:resolve="dependent" ns0:dependency="(spirit:decode(id('MODELPARAM_VALUE.C_M_AXI_GMEM_DATA_WIDTH')) - 1)">31</ns0:left>
+            <ns0:right ns0:format="long">0</ns0:right>
+          </ns0:vector>
+          <ns0:wireTypeDefs>
+            <ns0:wireTypeDef>
+              <ns0:typeName>std_logic_vector</ns0:typeName>
+              <ns0:viewNameRef>xilinx_verilogsynthesis</ns0:viewNameRef>
+              <ns0:viewNameRef>xilinx_verilogbehavioralsimulation</ns0:viewNameRef>
+            </ns0:wireTypeDef>
+          </ns0:wireTypeDefs>
+        </ns0:wire>
+      </ns0:port>
+      <ns0:port>
+        <ns0:name>m_axi_gmem_RID</ns0:name>
+        <ns0:wire>
+          <ns0:direction>in</ns0:direction>
+          <ns0:vector>
+            <ns0:left ns0:format="long" ns0:resolve="dependent" ns0:dependency="(spirit:decode(id('MODELPARAM_VALUE.C_M_AXI_GMEM_ID_WIDTH')) - 1)">0</ns0:left>
+            <ns0:right ns0:format="long">0</ns0:right>
+          </ns0:vector>
+          <ns0:wireTypeDefs>
+            <ns0:wireTypeDef>
+              <ns0:typeName>std_logic_vector</ns0:typeName>
+              <ns0:viewNameRef>xilinx_verilogsynthesis</ns0:viewNameRef>
+              <ns0:viewNameRef>xilinx_verilogbehavioralsimulation</ns0:viewNameRef>
+            </ns0:wireTypeDef>
+          </ns0:wireTypeDefs>
+        </ns0:wire>
+        <ns0:vendorExtensions>
+          <ns1:portInfo>
+            <ns1:enablement>
+              <ns1:isEnabled ns1:resolve="dependent" ns1:id="PORT_ENABLEMENT.m_axi_gmem_RID" ns1:dependency="(spirit:decode(id('PARAM_VALUE.C_M_AXI_GMEM_ENABLE_ID_PORTS')) = 1)">true</ns1:isEnabled>
+            </ns1:enablement>
+          </ns1:portInfo>
+        </ns0:vendorExtensions>
+      </ns0:port>
+      <ns0:port>
+        <ns0:name>m_axi_gmem_RLAST</ns0:name>
+        <ns0:wire>
+          <ns0:direction>in</ns0:direction>
+          <ns0:wireTypeDefs>
+            <ns0:wireTypeDef>
+              <ns0:typeName>std_logic</ns0:typeName>
+              <ns0:viewNameRef>xilinx_verilogsynthesis</ns0:viewNameRef>
+              <ns0:viewNameRef>xilinx_verilogbehavioralsimulation</ns0:viewNameRef>
+            </ns0:wireTypeDef>
+          </ns0:wireTypeDefs>
+        </ns0:wire>
+      </ns0:port>
+      <ns0:port>
+        <ns0:name>m_axi_gmem_RREADY</ns0:name>
+        <ns0:wire>
+          <ns0:direction>out</ns0:direction>
+          <ns0:wireTypeDefs>
+            <ns0:wireTypeDef>
+              <ns0:typeName>std_logic</ns0:typeName>
+              <ns0:viewNameRef>xilinx_verilogsynthesis</ns0:viewNameRef>
+              <ns0:viewNameRef>xilinx_verilogbehavioralsimulation</ns0:viewNameRef>
+            </ns0:wireTypeDef>
+          </ns0:wireTypeDefs>
+        </ns0:wire>
+      </ns0:port>
+      <ns0:port>
+        <ns0:name>m_axi_gmem_RRESP</ns0:name>
+        <ns0:wire>
+          <ns0:direction>in</ns0:direction>
+          <ns0:vector>
+            <ns0:left ns0:format="long">1</ns0:left>
+            <ns0:right ns0:format="long">0</ns0:right>
+          </ns0:vector>
+          <ns0:wireTypeDefs>
+            <ns0:wireTypeDef>
+              <ns0:typeName>std_logic_vector</ns0:typeName>
+              <ns0:viewNameRef>xilinx_verilogsynthesis</ns0:viewNameRef>
+              <ns0:viewNameRef>xilinx_verilogbehavioralsimulation</ns0:viewNameRef>
+            </ns0:wireTypeDef>
+          </ns0:wireTypeDefs>
+        </ns0:wire>
+      </ns0:port>
+      <ns0:port>
+        <ns0:name>m_axi_gmem_RUSER</ns0:name>
+        <ns0:wire>
+          <ns0:direction>in</ns0:direction>
+          <ns0:vector>
+            <ns0:left ns0:format="long" ns0:resolve="dependent" ns0:dependency="(spirit:decode(id('MODELPARAM_VALUE.C_M_AXI_GMEM_RUSER_WIDTH')) - 1)">0</ns0:left>
+            <ns0:right ns0:format="long">0</ns0:right>
+          </ns0:vector>
+          <ns0:wireTypeDefs>
+            <ns0:wireTypeDef>
+              <ns0:typeName>std_logic_vector</ns0:typeName>
+              <ns0:viewNameRef>xilinx_verilogsynthesis</ns0:viewNameRef>
+              <ns0:viewNameRef>xilinx_verilogbehavioralsimulation</ns0:viewNameRef>
+            </ns0:wireTypeDef>
+          </ns0:wireTypeDefs>
+          <ns0:driver>
+            <ns0:defaultValue ns0:format="long">0</ns0:defaultValue>
+          </ns0:driver>
+        </ns0:wire>
+        <ns0:vendorExtensions>
+          <ns1:portInfo>
+            <ns1:enablement>
+              <ns1:isEnabled ns1:resolve="dependent" ns1:id="PORT_ENABLEMENT.m_axi_gmem_RUSER" ns1:dependency="(spirit:decode(id('PARAM_VALUE.C_M_AXI_GMEM_ENABLE_USER_PORTS')) = 1)">false</ns1:isEnabled>
+            </ns1:enablement>
+          </ns1:portInfo>
+        </ns0:vendorExtensions>
+      </ns0:port>
+      <ns0:port>
+        <ns0:name>m_axi_gmem_RVALID</ns0:name>
+        <ns0:wire>
+          <ns0:direction>in</ns0:direction>
+          <ns0:wireTypeDefs>
+            <ns0:wireTypeDef>
+              <ns0:typeName>std_logic</ns0:typeName>
+              <ns0:viewNameRef>xilinx_verilogsynthesis</ns0:viewNameRef>
+              <ns0:viewNameRef>xilinx_verilogbehavioralsimulation</ns0:viewNameRef>
+            </ns0:wireTypeDef>
+          </ns0:wireTypeDefs>
+        </ns0:wire>
+      </ns0:port>
+      <ns0:port>
+        <ns0:name>m_axi_gmem_WDATA</ns0:name>
+        <ns0:wire>
+          <ns0:direction>out</ns0:direction>
+          <ns0:vector>
+            <ns0:left ns0:format="long" ns0:resolve="dependent" ns0:dependency="(spirit:decode(id('MODELPARAM_VALUE.C_M_AXI_GMEM_DATA_WIDTH')) - 1)">31</ns0:left>
+            <ns0:right ns0:format="long">0</ns0:right>
+          </ns0:vector>
+          <ns0:wireTypeDefs>
+            <ns0:wireTypeDef>
+              <ns0:typeName>std_logic_vector</ns0:typeName>
+              <ns0:viewNameRef>xilinx_verilogsynthesis</ns0:viewNameRef>
+              <ns0:viewNameRef>xilinx_verilogbehavioralsimulation</ns0:viewNameRef>
+            </ns0:wireTypeDef>
+          </ns0:wireTypeDefs>
+        </ns0:wire>
+      </ns0:port>
+      <ns0:port>
+        <ns0:name>m_axi_gmem_WID</ns0:name>
+        <ns0:wire>
+          <ns0:direction>out</ns0:direction>
+          <ns0:vector>
+            <ns0:left ns0:format="long" ns0:resolve="dependent" ns0:dependency="(spirit:decode(id('MODELPARAM_VALUE.C_M_AXI_GMEM_ID_WIDTH')) - 1)">0</ns0:left>
+            <ns0:right ns0:format="long">0</ns0:right>
+          </ns0:vector>
+          <ns0:wireTypeDefs>
+            <ns0:wireTypeDef>
+              <ns0:typeName>std_logic_vector</ns0:typeName>
+              <ns0:viewNameRef>xilinx_verilogsynthesis</ns0:viewNameRef>
+              <ns0:viewNameRef>xilinx_verilogbehavioralsimulation</ns0:viewNameRef>
+            </ns0:wireTypeDef>
+          </ns0:wireTypeDefs>
+        </ns0:wire>
+        <ns0:vendorExtensions>
+          <ns1:portInfo>
+            <ns1:enablement>
+              <ns1:isEnabled ns1:resolve="dependent" ns1:id="PORT_ENABLEMENT.m_axi_gmem_WID" ns1:dependency="(spirit:decode(id('PARAM_VALUE.C_M_AXI_GMEM_ENABLE_ID_PORTS')) = 1)">true</ns1:isEnabled>
+            </ns1:enablement>
+          </ns1:portInfo>
+        </ns0:vendorExtensions>
+      </ns0:port>
+      <ns0:port>
+        <ns0:name>m_axi_gmem_WLAST</ns0:name>
+        <ns0:wire>
+          <ns0:direction>out</ns0:direction>
+          <ns0:wireTypeDefs>
+            <ns0:wireTypeDef>
+              <ns0:typeName>std_logic</ns0:typeName>
+              <ns0:viewNameRef>xilinx_verilogsynthesis</ns0:viewNameRef>
+              <ns0:viewNameRef>xilinx_verilogbehavioralsimulation</ns0:viewNameRef>
+            </ns0:wireTypeDef>
+          </ns0:wireTypeDefs>
+        </ns0:wire>
+      </ns0:port>
+      <ns0:port>
+        <ns0:name>m_axi_gmem_WREADY</ns0:name>
+        <ns0:wire>
+          <ns0:direction>in</ns0:direction>
+          <ns0:wireTypeDefs>
+            <ns0:wireTypeDef>
+              <ns0:typeName>std_logic</ns0:typeName>
+              <ns0:viewNameRef>xilinx_verilogsynthesis</ns0:viewNameRef>
+              <ns0:viewNameRef>xilinx_verilogbehavioralsimulation</ns0:viewNameRef>
+            </ns0:wireTypeDef>
+          </ns0:wireTypeDefs>
+        </ns0:wire>
+      </ns0:port>
+      <ns0:port>
+        <ns0:name>m_axi_gmem_WSTRB</ns0:name>
+        <ns0:wire>
+          <ns0:direction>out</ns0:direction>
+          <ns0:vector>
+            <ns0:left ns0:format="long" ns0:resolve="dependent" ns0:dependency="((spirit:decode(id('MODELPARAM_VALUE.C_M_AXI_GMEM_DATA_WIDTH')) div 8) - 1)">3</ns0:left>
+            <ns0:right ns0:format="long">0</ns0:right>
+          </ns0:vector>
+          <ns0:wireTypeDefs>
+            <ns0:wireTypeDef>
+              <ns0:typeName>std_logic_vector</ns0:typeName>
+              <ns0:viewNameRef>xilinx_verilogsynthesis</ns0:viewNameRef>
+              <ns0:viewNameRef>xilinx_verilogbehavioralsimulation</ns0:viewNameRef>
+            </ns0:wireTypeDef>
+          </ns0:wireTypeDefs>
+        </ns0:wire>
+      </ns0:port>
+      <ns0:port>
+        <ns0:name>m_axi_gmem_WUSER</ns0:name>
+        <ns0:wire>
+          <ns0:direction>out</ns0:direction>
+          <ns0:vector>
+            <ns0:left ns0:format="long" ns0:resolve="dependent" ns0:dependency="(spirit:decode(id('MODELPARAM_VALUE.C_M_AXI_GMEM_WUSER_WIDTH')) - 1)">0</ns0:left>
+            <ns0:right ns0:format="long">0</ns0:right>
+          </ns0:vector>
+          <ns0:wireTypeDefs>
+            <ns0:wireTypeDef>
+              <ns0:typeName>std_logic_vector</ns0:typeName>
+              <ns0:viewNameRef>xilinx_verilogsynthesis</ns0:viewNameRef>
+              <ns0:viewNameRef>xilinx_verilogbehavioralsimulation</ns0:viewNameRef>
+            </ns0:wireTypeDef>
+          </ns0:wireTypeDefs>
+        </ns0:wire>
+        <ns0:vendorExtensions>
+          <ns1:portInfo>
+            <ns1:enablement>
+              <ns1:isEnabled ns1:resolve="dependent" ns1:id="PORT_ENABLEMENT.m_axi_gmem_WUSER" ns1:dependency="(spirit:decode(id('PARAM_VALUE.C_M_AXI_GMEM_ENABLE_USER_PORTS')) = 1)">false</ns1:isEnabled>
+            </ns1:enablement>
+          </ns1:portInfo>
+        </ns0:vendorExtensions>
+      </ns0:port>
+      <ns0:port>
+        <ns0:name>m_axi_gmem_WVALID</ns0:name>
+        <ns0:wire>
+          <ns0:direction>out</ns0:direction>
+          <ns0:wireTypeDefs>
+            <ns0:wireTypeDef>
+              <ns0:typeName>std_logic</ns0:typeName>
+              <ns0:viewNameRef>xilinx_verilogsynthesis</ns0:viewNameRef>
+              <ns0:viewNameRef>xilinx_verilogbehavioralsimulation</ns0:viewNameRef>
+            </ns0:wireTypeDef>
+          </ns0:wireTypeDefs>
+        </ns0:wire>
+      </ns0:port>
+    </ns0:ports>
+    <ns0:modelParameters>
+      <ns0:modelParameter xsi:type="spirit:nameValueTypeType" ns0:dataType="integer">
+        <ns0:name>C_S_AXI_CTRL_ADDR_WIDTH</ns0:name>
+        <ns0:value ns0:format="long" ns0:resolve="generated" ns0:id="MODELPARAM_VALUE.C_S_AXI_CTRL_ADDR_WIDTH">8</ns0:value>
+      </ns0:modelParameter>
+      <ns0:modelParameter ns0:dataType="integer">
+        <ns0:name>C_S_AXI_CTRL_DATA_WIDTH</ns0:name>
+        <ns0:value ns0:format="long" ns0:id="MODELPARAM_VALUE.C_S_AXI_CTRL_DATA_WIDTH">32</ns0:value>
+      </ns0:modelParameter>
+      <ns0:modelParameter ns0:dataType="integer">
+        <ns0:name>C_M_AXI_GMEM_ID_WIDTH</ns0:name>
+        <ns0:value ns0:format="long" ns0:resolve="generated" ns0:id="MODELPARAM_VALUE.C_M_AXI_GMEM_ID_WIDTH">1</ns0:value>
+        <ns0:vendorExtensions>
+          <ns1:parameterInfo>
+            <ns1:enablement>
+              <ns1:isEnabled ns1:resolve="dependent" ns1:id="MODELPARAM_ENABLEMENT.C_M_AXI_GMEM_ID_WIDTH">true</ns1:isEnabled>
+            </ns1:enablement>
+          </ns1:parameterInfo>
+        </ns0:vendorExtensions>
+      </ns0:modelParameter>
+      <ns0:modelParameter ns0:dataType="integer">
+        <ns0:name>C_M_AXI_GMEM_ADDR_WIDTH</ns0:name>
+        <ns0:value ns0:format="long" ns0:id="MODELPARAM_VALUE.C_M_AXI_GMEM_ADDR_WIDTH">64</ns0:value>
+      </ns0:modelParameter>
+      <ns0:modelParameter ns0:dataType="integer">
+        <ns0:name>C_M_AXI_GMEM_DATA_WIDTH</ns0:name>
+        <ns0:value ns0:format="long" ns0:resolve="generated" ns0:id="MODELPARAM_VALUE.C_M_AXI_GMEM_DATA_WIDTH">32</ns0:value>
+      </ns0:modelParameter>
+      <ns0:modelParameter ns0:dataType="integer">
+        <ns0:name>C_M_AXI_GMEM_AWUSER_WIDTH</ns0:name>
+        <ns0:value ns0:format="long" ns0:resolve="generated" ns0:id="MODELPARAM_VALUE.C_M_AXI_GMEM_AWUSER_WIDTH">1</ns0:value>
+        <ns0:vendorExtensions>
+          <ns1:parameterInfo>
+            <ns1:enablement>
+              <ns1:isEnabled ns1:resolve="dependent" ns1:id="MODELPARAM_ENABLEMENT.C_M_AXI_GMEM_AWUSER_WIDTH">false</ns1:isEnabled>
+            </ns1:enablement>
+          </ns1:parameterInfo>
+        </ns0:vendorExtensions>
+      </ns0:modelParameter>
+      <ns0:modelParameter ns0:dataType="integer">
+        <ns0:name>C_M_AXI_GMEM_ARUSER_WIDTH</ns0:name>
+        <ns0:value ns0:format="long" ns0:resolve="generated" ns0:id="MODELPARAM_VALUE.C_M_AXI_GMEM_ARUSER_WIDTH">1</ns0:value>
+        <ns0:vendorExtensions>
+          <ns1:parameterInfo>
+            <ns1:enablement>
+              <ns1:isEnabled ns1:resolve="dependent" ns1:id="MODELPARAM_ENABLEMENT.C_M_AXI_GMEM_ARUSER_WIDTH">false</ns1:isEnabled>
+            </ns1:enablement>
+          </ns1:parameterInfo>
+        </ns0:vendorExtensions>
+      </ns0:modelParameter>
+      <ns0:modelParameter ns0:dataType="integer">
+        <ns0:name>C_M_AXI_GMEM_WUSER_WIDTH</ns0:name>
+        <ns0:value ns0:format="long" ns0:resolve="generated" ns0:id="MODELPARAM_VALUE.C_M_AXI_GMEM_WUSER_WIDTH">1</ns0:value>
+        <ns0:vendorExtensions>
+          <ns1:parameterInfo>
+            <ns1:enablement>
+              <ns1:isEnabled ns1:resolve="dependent" ns1:id="MODELPARAM_ENABLEMENT.C_M_AXI_GMEM_WUSER_WIDTH">false</ns1:isEnabled>
+            </ns1:enablement>
+          </ns1:parameterInfo>
+        </ns0:vendorExtensions>
+      </ns0:modelParameter>
+      <ns0:modelParameter ns0:dataType="integer">
+        <ns0:name>C_M_AXI_GMEM_RUSER_WIDTH</ns0:name>
+        <ns0:value ns0:format="long" ns0:resolve="generated" ns0:id="MODELPARAM_VALUE.C_M_AXI_GMEM_RUSER_WIDTH">1</ns0:value>
+        <ns0:vendorExtensions>
+          <ns1:parameterInfo>
+            <ns1:enablement>
+              <ns1:isEnabled ns1:resolve="dependent" ns1:id="MODELPARAM_ENABLEMENT.C_M_AXI_GMEM_RUSER_WIDTH">false</ns1:isEnabled>
+            </ns1:enablement>
+          </ns1:parameterInfo>
+        </ns0:vendorExtensions>
+      </ns0:modelParameter>
+      <ns0:modelParameter ns0:dataType="integer">
+        <ns0:name>C_M_AXI_GMEM_BUSER_WIDTH</ns0:name>
+        <ns0:value ns0:format="long" ns0:resolve="generated" ns0:id="MODELPARAM_VALUE.C_M_AXI_GMEM_BUSER_WIDTH">1</ns0:value>
+        <ns0:vendorExtensions>
+          <ns1:parameterInfo>
+            <ns1:enablement>
+              <ns1:isEnabled ns1:resolve="dependent" ns1:id="MODELPARAM_ENABLEMENT.C_M_AXI_GMEM_BUSER_WIDTH">false</ns1:isEnabled>
+            </ns1:enablement>
+          </ns1:parameterInfo>
+        </ns0:vendorExtensions>
+      </ns0:modelParameter>
+      <ns0:modelParameter ns0:dataType="integer">
+        <ns0:name>C_M_AXI_GMEM_USER_VALUE</ns0:name>
+        <ns0:value ns0:format="bitString" ns0:resolve="generated" ns0:id="MODELPARAM_VALUE.C_M_AXI_GMEM_USER_VALUE" ns0:bitStringLength="32">0x00000000</ns0:value>
+        <ns0:vendorExtensions>
+          <ns1:parameterInfo>
+            <ns1:enablement>
+              <ns1:isEnabled ns1:resolve="dependent" ns1:id="MODELPARAM_ENABLEMENT.C_M_AXI_GMEM_USER_VALUE">false</ns1:isEnabled>
+            </ns1:enablement>
+          </ns1:parameterInfo>
+        </ns0:vendorExtensions>
+      </ns0:modelParameter>
+      <ns0:modelParameter ns0:dataType="integer">
+        <ns0:name>C_M_AXI_GMEM_PROT_VALUE</ns0:name>
+        <ns0:value ns0:format="bitString" ns0:resolve="generated" ns0:id="MODELPARAM_VALUE.C_M_AXI_GMEM_PROT_VALUE" ns0:bitStringLength="3">"000"</ns0:value>
+      </ns0:modelParameter>
+      <ns0:modelParameter ns0:dataType="integer">
+        <ns0:name>C_M_AXI_GMEM_CACHE_VALUE</ns0:name>
+        <ns0:value ns0:format="bitString" ns0:resolve="generated" ns0:id="MODELPARAM_VALUE.C_M_AXI_GMEM_CACHE_VALUE" ns0:bitStringLength="4">"0011"</ns0:value>
+      </ns0:modelParameter>
+    </ns0:modelParameters>
+  </ns0:model>
+  <ns0:choices>
+    <ns0:choice>
+      <ns0:name>choice_list_40181835</ns0:name>
+      <ns0:enumeration>32</ns0:enumeration>
+      <ns0:enumeration>64</ns0:enumeration>
+      <ns0:enumeration>128</ns0:enumeration>
+      <ns0:enumeration>256</ns0:enumeration>
+      <ns0:enumeration>512</ns0:enumeration>
+      <ns0:enumeration>1024</ns0:enumeration>
+    </ns0:choice>
+  </ns0:choices>
+  <ns0:fileSets>
+    <ns0:fileSet>
+      <ns0:name>xilinx_verilogsynthesis_view_fileset</ns0:name>
+      <ns0:file>
+        <ns0:name>constraints/gesture_nn_ooc.xdc</ns0:name>
+        <ns0:userFileType>xdc</ns0:userFileType>
+        <ns0:userFileType>USED_IN_out_of_context</ns0:userFileType>
+      </ns0:file>
+      <ns0:file>
+        <ns0:name>hdl/verilog/gesture_nn_cnn_core.v</ns0:name>
+        <ns0:fileType>verilogSource</ns0:fileType>
+      </ns0:file>
+      <ns0:file>
+        <ns0:name>hdl/verilog/gesture_nn_cnn_core_layer1_RAM_AUTO_1R1W.v</ns0:name>
+        <ns0:fileType>verilogSource</ns0:fileType>
+      </ns0:file>
+      <ns0:file>
+        <ns0:name>hdl/verilog/gesture_nn_cnn_core_Pipeline_1.v</ns0:name>
+        <ns0:fileType>verilogSource</ns0:fileType>
+      </ns0:file>
+      <ns0:file>
+        <ns0:name>hdl/verilog/gesture_nn_cnn_core_Pipeline_VITIS_LOOP_15_1_VITIS_LOOP_17_2_VITIS_LOOP_19_3_VITIS_LOOP_19_s.v</ns0:name>
+        <ns0:fileType>verilogSource</ns0:fileType>
+      </ns0:file>
+      <ns0:file>
+        <ns0:name>hdl/verilog/gesture_nn_cnn_core_Pipeline_VITIS_LOOP_28_5_VITIS_LOOP_28_6.v</ns0:name>
+        <ns0:fileType>verilogSource</ns0:fileType>
+      </ns0:file>
+      <ns0:file>
+        <ns0:name>hdl/verilog/gesture_nn_cnn_core_Pipeline_VITIS_LOOP_32_7_VITIS_LOOP_34_8_VITIS_LOOP_36_9_VITIS_LOOP_36_s.v</ns0:name>
+        <ns0:fileType>verilogSource</ns0:fileType>
+      </ns0:file>
+      <ns0:file>
+        <ns0:name>hdl/verilog/gesture_nn_cnn_core_Pipeline_VITIS_LOOP_45_11_VITIS_LOOP_47_12.v</ns0:name>
+        <ns0:fileType>verilogSource</ns0:fileType>
+      </ns0:file>
+      <ns0:file>
+        <ns0:name>hdl/verilog/gesture_nn_cnn_core_pooled_RAM_AUTO_1R1W.v</ns0:name>
+        <ns0:fileType>verilogSource</ns0:fileType>
+      </ns0:file>
+      <ns0:file>
+        <ns0:name>hdl/verilog/gesture_nn_cnn_core_sums_RAM_AUTO_1R1W.v</ns0:name>
+        <ns0:fileType>verilogSource</ns0:fileType>
+      </ns0:file>
+      <ns0:file>
+        <ns0:name>hdl/verilog/gesture_nn_CTRL_s_axi.v</ns0:name>
+        <ns0:fileType>verilogSource</ns0:fileType>
+      </ns0:file>
+      <ns0:file>
+        <ns0:name>hdl/verilog/gesture_nn_flow_control_loop_pipe_sequential_init.v</ns0:name>
+        <ns0:fileType>verilogSource</ns0:fileType>
+      </ns0:file>
+      <ns0:file>
+        <ns0:name>hdl/verilog/gesture_nn_gesture_nn_Pipeline_VITIS_LOOP_24_1.v</ns0:name>
+        <ns0:fileType>verilogSource</ns0:fileType>
+      </ns0:file>
+      <ns0:file>
+        <ns0:name>hdl/verilog/gesture_nn_gesture_nn_Pipeline_VITIS_LOOP_29_2.v</ns0:name>
+        <ns0:fileType>verilogSource</ns0:fileType>
+      </ns0:file>
+      <ns0:file>
+        <ns0:name>hdl/verilog/gesture_nn_gesture_nn_Pipeline_VITIS_LOOP_34_3.v</ns0:name>
+        <ns0:fileType>verilogSource</ns0:fileType>
+      </ns0:file>
+      <ns0:file>
+        <ns0:name>hdl/verilog/gesture_nn_gesture_nn_Pipeline_VITIS_LOOP_47_4.v</ns0:name>
+        <ns0:fileType>verilogSource</ns0:fileType>
+      </ns0:file>
+      <ns0:file>
+        <ns0:name>hdl/verilog/gesture_nn_gmem_m_axi.v</ns0:name>
+        <ns0:fileType>verilogSource</ns0:fileType>
+      </ns0:file>
+      <ns0:file>
+        <ns0:name>hdl/verilog/gesture_nn_local_RAM_AUTO_1R1W.v</ns0:name>
+        <ns0:fileType>verilogSource</ns0:fileType>
+      </ns0:file>
+      <ns0:file>
+        <ns0:name>hdl/verilog/gesture_nn_mul_16s_15ns_31_1_1.v</ns0:name>
+        <ns0:fileType>verilogSource</ns0:fileType>
+      </ns0:file>
+      <ns0:file>
+        <ns0:name>hdl/verilog/gesture_nn_mul_16s_16s_32_1_1.v</ns0:name>
+        <ns0:fileType>verilogSource</ns0:fileType>
+      </ns0:file>
+      <ns0:file>
+        <ns0:name>hdl/verilog/gesture_nn_mul_32s_16s_48_2_1.v</ns0:name>
+        <ns0:fileType>verilogSource</ns0:fileType>
+      </ns0:file>
+      <ns0:file>
+        <ns0:name>hdl/verilog/gesture_nn_parameters_RAM_AUTO_1R1W.v</ns0:name>
+        <ns0:fileType>verilogSource</ns0:fileType>
+      </ns0:file>
+      <ns0:file>
+        <ns0:name>hdl/verilog/gesture_nn_result_RAM_AUTO_1R1W.v</ns0:name>
+        <ns0:fileType>verilogSource</ns0:fileType>
+      </ns0:file>
+      <ns0:file>
+        <ns0:name>hdl/verilog/gesture_nn_sdiv_32ns_32ns_32_36_1.v</ns0:name>
+        <ns0:fileType>verilogSource</ns0:fileType>
+      </ns0:file>
+      <ns0:file>
+        <ns0:name>hdl/verilog/gesture_nn_sparsemux_7_2_16_1_1.v</ns0:name>
+        <ns0:fileType>verilogSource</ns0:fileType>
+      </ns0:file>
+      <ns0:file>
+        <ns0:name>hdl/verilog/gesture_nn_sparsemux_7_2_32_1_1.v</ns0:name>
+        <ns0:fileType>verilogSource</ns0:fileType>
+      </ns0:file>
+      <ns0:file>
+        <ns0:name>hdl/verilog/gesture_nn_sparsemux_7_2_32_1_1_x.v</ns0:name>
+        <ns0:fileType>verilogSource</ns0:fileType>
+      </ns0:file>
+      <ns0:file>
+        <ns0:name>hdl/verilog/gesture_nn.v</ns0:name>
+        <ns0:fileType>verilogSource</ns0:fileType>
+      </ns0:file>
+    </ns0:fileSet>
+    <ns0:fileSet>
+      <ns0:name>xilinx_verilogbehavioralsimulation_view_fileset</ns0:name>
+      <ns0:file>
+        <ns0:name>hdl/verilog/gesture_nn_cnn_core.v</ns0:name>
+        <ns0:fileType>verilogSource</ns0:fileType>
+        <ns0:userFileType>USED_IN_ipstatic</ns0:userFileType>
+      </ns0:file>
+      <ns0:file>
+        <ns0:name>hdl/verilog/gesture_nn_cnn_core_layer1_RAM_AUTO_1R1W.v</ns0:name>
+        <ns0:fileType>verilogSource</ns0:fileType>
+        <ns0:userFileType>USED_IN_ipstatic</ns0:userFileType>
+      </ns0:file>
+      <ns0:file>
+        <ns0:name>hdl/verilog/gesture_nn_cnn_core_Pipeline_1.v</ns0:name>
+        <ns0:fileType>verilogSource</ns0:fileType>
+        <ns0:userFileType>USED_IN_ipstatic</ns0:userFileType>
+      </ns0:file>
+      <ns0:file>
+        <ns0:name>hdl/verilog/gesture_nn_cnn_core_Pipeline_VITIS_LOOP_15_1_VITIS_LOOP_17_2_VITIS_LOOP_19_3_VITIS_LOOP_19_s.v</ns0:name>
+        <ns0:fileType>verilogSource</ns0:fileType>
+        <ns0:userFileType>USED_IN_ipstatic</ns0:userFileType>
+      </ns0:file>
+      <ns0:file>
+        <ns0:name>hdl/verilog/gesture_nn_cnn_core_Pipeline_VITIS_LOOP_28_5_VITIS_LOOP_28_6.v</ns0:name>
+        <ns0:fileType>verilogSource</ns0:fileType>
+        <ns0:userFileType>USED_IN_ipstatic</ns0:userFileType>
+      </ns0:file>
+      <ns0:file>
+        <ns0:name>hdl/verilog/gesture_nn_cnn_core_Pipeline_VITIS_LOOP_32_7_VITIS_LOOP_34_8_VITIS_LOOP_36_9_VITIS_LOOP_36_s.v</ns0:name>
+        <ns0:fileType>verilogSource</ns0:fileType>
+        <ns0:userFileType>USED_IN_ipstatic</ns0:userFileType>
+      </ns0:file>
+      <ns0:file>
+        <ns0:name>hdl/verilog/gesture_nn_cnn_core_Pipeline_VITIS_LOOP_45_11_VITIS_LOOP_47_12.v</ns0:name>
+        <ns0:fileType>verilogSource</ns0:fileType>
+        <ns0:userFileType>USED_IN_ipstatic</ns0:userFileType>
+      </ns0:file>
+      <ns0:file>
+        <ns0:name>hdl/verilog/gesture_nn_cnn_core_pooled_RAM_AUTO_1R1W.v</ns0:name>
+        <ns0:fileType>verilogSource</ns0:fileType>
+        <ns0:userFileType>USED_IN_ipstatic</ns0:userFileType>
+      </ns0:file>
+      <ns0:file>
+        <ns0:name>hdl/verilog/gesture_nn_cnn_core_sums_RAM_AUTO_1R1W.v</ns0:name>
+        <ns0:fileType>verilogSource</ns0:fileType>
+        <ns0:userFileType>USED_IN_ipstatic</ns0:userFileType>
+      </ns0:file>
+      <ns0:file>
+        <ns0:name>hdl/verilog/gesture_nn_CTRL_s_axi.v</ns0:name>
+        <ns0:fileType>verilogSource</ns0:fileType>
+        <ns0:userFileType>USED_IN_ipstatic</ns0:userFileType>
+      </ns0:file>
+      <ns0:file>
+        <ns0:name>hdl/verilog/gesture_nn_flow_control_loop_pipe_sequential_init.v</ns0:name>
+        <ns0:fileType>verilogSource</ns0:fileType>
+        <ns0:userFileType>USED_IN_ipstatic</ns0:userFileType>
+      </ns0:file>
+      <ns0:file>
+        <ns0:name>hdl/verilog/gesture_nn_gesture_nn_Pipeline_VITIS_LOOP_24_1.v</ns0:name>
+        <ns0:fileType>verilogSource</ns0:fileType>
+        <ns0:userFileType>USED_IN_ipstatic</ns0:userFileType>
+      </ns0:file>
+      <ns0:file>
+        <ns0:name>hdl/verilog/gesture_nn_gesture_nn_Pipeline_VITIS_LOOP_29_2.v</ns0:name>
+        <ns0:fileType>verilogSource</ns0:fileType>
+        <ns0:userFileType>USED_IN_ipstatic</ns0:userFileType>
+      </ns0:file>
+      <ns0:file>
+        <ns0:name>hdl/verilog/gesture_nn_gesture_nn_Pipeline_VITIS_LOOP_34_3.v</ns0:name>
+        <ns0:fileType>verilogSource</ns0:fileType>
+        <ns0:userFileType>USED_IN_ipstatic</ns0:userFileType>
+      </ns0:file>
+      <ns0:file>
+        <ns0:name>hdl/verilog/gesture_nn_gesture_nn_Pipeline_VITIS_LOOP_47_4.v</ns0:name>
+        <ns0:fileType>verilogSource</ns0:fileType>
+        <ns0:userFileType>USED_IN_ipstatic</ns0:userFileType>
+      </ns0:file>
+      <ns0:file>
+        <ns0:name>hdl/verilog/gesture_nn_gmem_m_axi.v</ns0:name>
+        <ns0:fileType>verilogSource</ns0:fileType>
+        <ns0:userFileType>USED_IN_ipstatic</ns0:userFileType>
+      </ns0:file>
+      <ns0:file>
+        <ns0:name>hdl/verilog/gesture_nn_local_RAM_AUTO_1R1W.v</ns0:name>
+        <ns0:fileType>verilogSource</ns0:fileType>
+        <ns0:userFileType>USED_IN_ipstatic</ns0:userFileType>
+      </ns0:file>
+      <ns0:file>
+        <ns0:name>hdl/verilog/gesture_nn_mul_16s_15ns_31_1_1.v</ns0:name>
+        <ns0:fileType>verilogSource</ns0:fileType>
+        <ns0:userFileType>USED_IN_ipstatic</ns0:userFileType>
+      </ns0:file>
+      <ns0:file>
+        <ns0:name>hdl/verilog/gesture_nn_mul_16s_16s_32_1_1.v</ns0:name>
+        <ns0:fileType>verilogSource</ns0:fileType>
+        <ns0:userFileType>USED_IN_ipstatic</ns0:userFileType>
+      </ns0:file>
+      <ns0:file>
+        <ns0:name>hdl/verilog/gesture_nn_mul_32s_16s_48_2_1.v</ns0:name>
+        <ns0:fileType>verilogSource</ns0:fileType>
+        <ns0:userFileType>USED_IN_ipstatic</ns0:userFileType>
+      </ns0:file>
+      <ns0:file>
+        <ns0:name>hdl/verilog/gesture_nn_parameters_RAM_AUTO_1R1W.v</ns0:name>
+        <ns0:fileType>verilogSource</ns0:fileType>
+        <ns0:userFileType>USED_IN_ipstatic</ns0:userFileType>
+      </ns0:file>
+      <ns0:file>
+        <ns0:name>hdl/verilog/gesture_nn_result_RAM_AUTO_1R1W.v</ns0:name>
+        <ns0:fileType>verilogSource</ns0:fileType>
+        <ns0:userFileType>USED_IN_ipstatic</ns0:userFileType>
+      </ns0:file>
+      <ns0:file>
+        <ns0:name>hdl/verilog/gesture_nn_sdiv_32ns_32ns_32_36_1.v</ns0:name>
+        <ns0:fileType>verilogSource</ns0:fileType>
+        <ns0:userFileType>USED_IN_ipstatic</ns0:userFileType>
+      </ns0:file>
+      <ns0:file>
+        <ns0:name>hdl/verilog/gesture_nn_sparsemux_7_2_16_1_1.v</ns0:name>
+        <ns0:fileType>verilogSource</ns0:fileType>
+        <ns0:userFileType>USED_IN_ipstatic</ns0:userFileType>
+      </ns0:file>
+      <ns0:file>
+        <ns0:name>hdl/verilog/gesture_nn_sparsemux_7_2_32_1_1.v</ns0:name>
+        <ns0:fileType>verilogSource</ns0:fileType>
+        <ns0:userFileType>USED_IN_ipstatic</ns0:userFileType>
+      </ns0:file>
+      <ns0:file>
+        <ns0:name>hdl/verilog/gesture_nn_sparsemux_7_2_32_1_1_x.v</ns0:name>
+        <ns0:fileType>verilogSource</ns0:fileType>
+        <ns0:userFileType>USED_IN_ipstatic</ns0:userFileType>
+      </ns0:file>
+      <ns0:file>
+        <ns0:name>hdl/verilog/gesture_nn.v</ns0:name>
+        <ns0:fileType>verilogSource</ns0:fileType>
+        <ns0:userFileType>USED_IN_ipstatic</ns0:userFileType>
+      </ns0:file>
+    </ns0:fileSet>
+    <ns0:fileSet>
+      <ns0:name>xilinx_vhdlsynthesis_view_fileset</ns0:name>
+      <ns0:file>
+        <ns0:name>constraints/gesture_nn_ooc.xdc</ns0:name>
+        <ns0:userFileType>xdc</ns0:userFileType>
+        <ns0:userFileType>USED_IN_out_of_context</ns0:userFileType>
+      </ns0:file>
+      <ns0:file>
+        <ns0:name>hdl/vhdl/gesture_nn_cnn_core.vhd</ns0:name>
+        <ns0:fileType>vhdlSource</ns0:fileType>
+      </ns0:file>
+      <ns0:file>
+        <ns0:name>hdl/vhdl/gesture_nn_cnn_core_layer1_RAM_AUTO_1R1W.vhd</ns0:name>
+        <ns0:fileType>vhdlSource</ns0:fileType>
+      </ns0:file>
+      <ns0:file>
+        <ns0:name>hdl/vhdl/gesture_nn_cnn_core_Pipeline_1.vhd</ns0:name>
+        <ns0:fileType>vhdlSource</ns0:fileType>
+      </ns0:file>
+      <ns0:file>
+        <ns0:name>hdl/vhdl/gesture_nn_cnn_core_Pipeline_VITIS_LOOP_15_1_VITIS_LOOP_17_2_VITIS_LOOP_19_3_VITIS_LOOP_19_s.vhd</ns0:name>
+        <ns0:fileType>vhdlSource</ns0:fileType>
+      </ns0:file>
+      <ns0:file>
+        <ns0:name>hdl/vhdl/gesture_nn_cnn_core_Pipeline_VITIS_LOOP_28_5_VITIS_LOOP_28_6.vhd</ns0:name>
+        <ns0:fileType>vhdlSource</ns0:fileType>
+      </ns0:file>
+      <ns0:file>
+        <ns0:name>hdl/vhdl/gesture_nn_cnn_core_Pipeline_VITIS_LOOP_32_7_VITIS_LOOP_34_8_VITIS_LOOP_36_9_VITIS_LOOP_36_s.vhd</ns0:name>
+        <ns0:fileType>vhdlSource</ns0:fileType>
+      </ns0:file>
+      <ns0:file>
+        <ns0:name>hdl/vhdl/gesture_nn_cnn_core_Pipeline_VITIS_LOOP_45_11_VITIS_LOOP_47_12.vhd</ns0:name>
+        <ns0:fileType>vhdlSource</ns0:fileType>
+      </ns0:file>
+      <ns0:file>
+        <ns0:name>hdl/vhdl/gesture_nn_cnn_core_pooled_RAM_AUTO_1R1W.vhd</ns0:name>
+        <ns0:fileType>vhdlSource</ns0:fileType>
+      </ns0:file>
+      <ns0:file>
+        <ns0:name>hdl/vhdl/gesture_nn_cnn_core_sums_RAM_AUTO_1R1W.vhd</ns0:name>
+        <ns0:fileType>vhdlSource</ns0:fileType>
+      </ns0:file>
+      <ns0:file>
+        <ns0:name>hdl/vhdl/gesture_nn_CTRL_s_axi.vhd</ns0:name>
+        <ns0:fileType>vhdlSource</ns0:fileType>
+      </ns0:file>
+      <ns0:file>
+        <ns0:name>hdl/vhdl/gesture_nn_flow_control_loop_pipe_sequential_init.vhd</ns0:name>
+        <ns0:fileType>vhdlSource</ns0:fileType>
+      </ns0:file>
+      <ns0:file>
+        <ns0:name>hdl/vhdl/gesture_nn_gesture_nn_Pipeline_VITIS_LOOP_24_1.vhd</ns0:name>
+        <ns0:fileType>vhdlSource</ns0:fileType>
+      </ns0:file>
+      <ns0:file>
+        <ns0:name>hdl/vhdl/gesture_nn_gesture_nn_Pipeline_VITIS_LOOP_29_2.vhd</ns0:name>
+        <ns0:fileType>vhdlSource</ns0:fileType>
+      </ns0:file>
+      <ns0:file>
+        <ns0:name>hdl/vhdl/gesture_nn_gesture_nn_Pipeline_VITIS_LOOP_34_3.vhd</ns0:name>
+        <ns0:fileType>vhdlSource</ns0:fileType>
+      </ns0:file>
+      <ns0:file>
+        <ns0:name>hdl/vhdl/gesture_nn_gesture_nn_Pipeline_VITIS_LOOP_47_4.vhd</ns0:name>
+        <ns0:fileType>vhdlSource</ns0:fileType>
+      </ns0:file>
+      <ns0:file>
+        <ns0:name>hdl/vhdl/gesture_nn_gmem_m_axi.vhd</ns0:name>
+        <ns0:fileType>vhdlSource</ns0:fileType>
+      </ns0:file>
+      <ns0:file>
+        <ns0:name>hdl/vhdl/gesture_nn_local_RAM_AUTO_1R1W.vhd</ns0:name>
+        <ns0:fileType>vhdlSource</ns0:fileType>
+      </ns0:file>
+      <ns0:file>
+        <ns0:name>hdl/vhdl/gesture_nn_mul_16s_15ns_31_1_1.vhd</ns0:name>
+        <ns0:fileType>vhdlSource</ns0:fileType>
+      </ns0:file>
+      <ns0:file>
+        <ns0:name>hdl/vhdl/gesture_nn_mul_16s_16s_32_1_1.vhd</ns0:name>
+        <ns0:fileType>vhdlSource</ns0:fileType>
+      </ns0:file>
+      <ns0:file>
+        <ns0:name>hdl/vhdl/gesture_nn_mul_32s_16s_48_2_1.vhd</ns0:name>
+        <ns0:fileType>vhdlSource</ns0:fileType>
+      </ns0:file>
+      <ns0:file>
+        <ns0:name>hdl/vhdl/gesture_nn_parameters_RAM_AUTO_1R1W.vhd</ns0:name>
+        <ns0:fileType>vhdlSource</ns0:fileType>
+      </ns0:file>
+      <ns0:file>
+        <ns0:name>hdl/vhdl/gesture_nn_result_RAM_AUTO_1R1W.vhd</ns0:name>
+        <ns0:fileType>vhdlSource</ns0:fileType>
+      </ns0:file>
+      <ns0:file>
+        <ns0:name>hdl/vhdl/gesture_nn_sdiv_32ns_32ns_32_36_1.vhd</ns0:name>
+        <ns0:fileType>vhdlSource</ns0:fileType>
+      </ns0:file>
+      <ns0:file>
+        <ns0:name>hdl/vhdl/gesture_nn_sparsemux_7_2_16_1_1.vhd</ns0:name>
+        <ns0:fileType>vhdlSource</ns0:fileType>
+      </ns0:file>
+      <ns0:file>
+        <ns0:name>hdl/vhdl/gesture_nn_sparsemux_7_2_32_1_1.vhd</ns0:name>
+        <ns0:fileType>vhdlSource</ns0:fileType>
+      </ns0:file>
+      <ns0:file>
+        <ns0:name>hdl/vhdl/gesture_nn_sparsemux_7_2_32_1_1_x.vhd</ns0:name>
+        <ns0:fileType>vhdlSource</ns0:fileType>
+      </ns0:file>
+      <ns0:file>
+        <ns0:name>hdl/vhdl/gesture_nn.vhd</ns0:name>
+        <ns0:fileType>vhdlSource</ns0:fileType>
+        <ns0:userFileType>CHECKSUM_835f0fa6</ns0:userFileType>
+      </ns0:file>
+    </ns0:fileSet>
+    <ns0:fileSet>
+      <ns0:name>xilinx_vhdlbehavioralsimulation_view_fileset</ns0:name>
+      <ns0:file>
+        <ns0:name>hdl/vhdl/gesture_nn_cnn_core.vhd</ns0:name>
+        <ns0:fileType>vhdlSource</ns0:fileType>
+        <ns0:userFileType>USED_IN_ipstatic</ns0:userFileType>
+      </ns0:file>
+      <ns0:file>
+        <ns0:name>hdl/vhdl/gesture_nn_cnn_core_layer1_RAM_AUTO_1R1W.vhd</ns0:name>
+        <ns0:fileType>vhdlSource</ns0:fileType>
+        <ns0:userFileType>USED_IN_ipstatic</ns0:userFileType>
+      </ns0:file>
+      <ns0:file>
+        <ns0:name>hdl/vhdl/gesture_nn_cnn_core_Pipeline_1.vhd</ns0:name>
+        <ns0:fileType>vhdlSource</ns0:fileType>
+        <ns0:userFileType>USED_IN_ipstatic</ns0:userFileType>
+      </ns0:file>
+      <ns0:file>
+        <ns0:name>hdl/vhdl/gesture_nn_cnn_core_Pipeline_VITIS_LOOP_15_1_VITIS_LOOP_17_2_VITIS_LOOP_19_3_VITIS_LOOP_19_s.vhd</ns0:name>
+        <ns0:fileType>vhdlSource</ns0:fileType>
+        <ns0:userFileType>USED_IN_ipstatic</ns0:userFileType>
+      </ns0:file>
+      <ns0:file>
+        <ns0:name>hdl/vhdl/gesture_nn_cnn_core_Pipeline_VITIS_LOOP_28_5_VITIS_LOOP_28_6.vhd</ns0:name>
+        <ns0:fileType>vhdlSource</ns0:fileType>
+        <ns0:userFileType>USED_IN_ipstatic</ns0:userFileType>
+      </ns0:file>
+      <ns0:file>
+        <ns0:name>hdl/vhdl/gesture_nn_cnn_core_Pipeline_VITIS_LOOP_32_7_VITIS_LOOP_34_8_VITIS_LOOP_36_9_VITIS_LOOP_36_s.vhd</ns0:name>
+        <ns0:fileType>vhdlSource</ns0:fileType>
+        <ns0:userFileType>USED_IN_ipstatic</ns0:userFileType>
+      </ns0:file>
+      <ns0:file>
+        <ns0:name>hdl/vhdl/gesture_nn_cnn_core_Pipeline_VITIS_LOOP_45_11_VITIS_LOOP_47_12.vhd</ns0:name>
+        <ns0:fileType>vhdlSource</ns0:fileType>
+        <ns0:userFileType>USED_IN_ipstatic</ns0:userFileType>
+      </ns0:file>
+      <ns0:file>
+        <ns0:name>hdl/vhdl/gesture_nn_cnn_core_pooled_RAM_AUTO_1R1W.vhd</ns0:name>
+        <ns0:fileType>vhdlSource</ns0:fileType>
+        <ns0:userFileType>USED_IN_ipstatic</ns0:userFileType>
+      </ns0:file>
+      <ns0:file>
+        <ns0:name>hdl/vhdl/gesture_nn_cnn_core_sums_RAM_AUTO_1R1W.vhd</ns0:name>
+        <ns0:fileType>vhdlSource</ns0:fileType>
+        <ns0:userFileType>USED_IN_ipstatic</ns0:userFileType>
+      </ns0:file>
+      <ns0:file>
+        <ns0:name>hdl/vhdl/gesture_nn_CTRL_s_axi.vhd</ns0:name>
+        <ns0:fileType>vhdlSource</ns0:fileType>
+        <ns0:userFileType>USED_IN_ipstatic</ns0:userFileType>
+      </ns0:file>
+      <ns0:file>
+        <ns0:name>hdl/vhdl/gesture_nn_flow_control_loop_pipe_sequential_init.vhd</ns0:name>
+        <ns0:fileType>vhdlSource</ns0:fileType>
+        <ns0:userFileType>USED_IN_ipstatic</ns0:userFileType>
+      </ns0:file>
+      <ns0:file>
+        <ns0:name>hdl/vhdl/gesture_nn_gesture_nn_Pipeline_VITIS_LOOP_24_1.vhd</ns0:name>
+        <ns0:fileType>vhdlSource</ns0:fileType>
+        <ns0:userFileType>USED_IN_ipstatic</ns0:userFileType>
+      </ns0:file>
+      <ns0:file>
+        <ns0:name>hdl/vhdl/gesture_nn_gesture_nn_Pipeline_VITIS_LOOP_29_2.vhd</ns0:name>
+        <ns0:fileType>vhdlSource</ns0:fileType>
+        <ns0:userFileType>USED_IN_ipstatic</ns0:userFileType>
+      </ns0:file>
+      <ns0:file>
+        <ns0:name>hdl/vhdl/gesture_nn_gesture_nn_Pipeline_VITIS_LOOP_34_3.vhd</ns0:name>
+        <ns0:fileType>vhdlSource</ns0:fileType>
+        <ns0:userFileType>USED_IN_ipstatic</ns0:userFileType>
+      </ns0:file>
+      <ns0:file>
+        <ns0:name>hdl/vhdl/gesture_nn_gesture_nn_Pipeline_VITIS_LOOP_47_4.vhd</ns0:name>
+        <ns0:fileType>vhdlSource</ns0:fileType>
+        <ns0:userFileType>USED_IN_ipstatic</ns0:userFileType>
+      </ns0:file>
+      <ns0:file>
+        <ns0:name>hdl/vhdl/gesture_nn_gmem_m_axi.vhd</ns0:name>
+        <ns0:fileType>vhdlSource</ns0:fileType>
+        <ns0:userFileType>USED_IN_ipstatic</ns0:userFileType>
+      </ns0:file>
+      <ns0:file>
+        <ns0:name>hdl/vhdl/gesture_nn_local_RAM_AUTO_1R1W.vhd</ns0:name>
+        <ns0:fileType>vhdlSource</ns0:fileType>
+        <ns0:userFileType>USED_IN_ipstatic</ns0:userFileType>
+      </ns0:file>
+      <ns0:file>
+        <ns0:name>hdl/vhdl/gesture_nn_mul_16s_15ns_31_1_1.vhd</ns0:name>
+        <ns0:fileType>vhdlSource</ns0:fileType>
+        <ns0:userFileType>USED_IN_ipstatic</ns0:userFileType>
+      </ns0:file>
+      <ns0:file>
+        <ns0:name>hdl/vhdl/gesture_nn_mul_16s_16s_32_1_1.vhd</ns0:name>
+        <ns0:fileType>vhdlSource</ns0:fileType>
+        <ns0:userFileType>USED_IN_ipstatic</ns0:userFileType>
+      </ns0:file>
+      <ns0:file>
+        <ns0:name>hdl/vhdl/gesture_nn_mul_32s_16s_48_2_1.vhd</ns0:name>
+        <ns0:fileType>vhdlSource</ns0:fileType>
+        <ns0:userFileType>USED_IN_ipstatic</ns0:userFileType>
+      </ns0:file>
+      <ns0:file>
+        <ns0:name>hdl/vhdl/gesture_nn_parameters_RAM_AUTO_1R1W.vhd</ns0:name>
+        <ns0:fileType>vhdlSource</ns0:fileType>
+        <ns0:userFileType>USED_IN_ipstatic</ns0:userFileType>
+      </ns0:file>
+      <ns0:file>
+        <ns0:name>hdl/vhdl/gesture_nn_result_RAM_AUTO_1R1W.vhd</ns0:name>
+        <ns0:fileType>vhdlSource</ns0:fileType>
+        <ns0:userFileType>USED_IN_ipstatic</ns0:userFileType>
+      </ns0:file>
+      <ns0:file>
+        <ns0:name>hdl/vhdl/gesture_nn_sdiv_32ns_32ns_32_36_1.vhd</ns0:name>
+        <ns0:fileType>vhdlSource</ns0:fileType>
+        <ns0:userFileType>USED_IN_ipstatic</ns0:userFileType>
+      </ns0:file>
+      <ns0:file>
+        <ns0:name>hdl/vhdl/gesture_nn_sparsemux_7_2_16_1_1.vhd</ns0:name>
+        <ns0:fileType>vhdlSource</ns0:fileType>
+        <ns0:userFileType>USED_IN_ipstatic</ns0:userFileType>
+      </ns0:file>
+      <ns0:file>
+        <ns0:name>hdl/vhdl/gesture_nn_sparsemux_7_2_32_1_1.vhd</ns0:name>
+        <ns0:fileType>vhdlSource</ns0:fileType>
+        <ns0:userFileType>USED_IN_ipstatic</ns0:userFileType>
+      </ns0:file>
+      <ns0:file>
+        <ns0:name>hdl/vhdl/gesture_nn_sparsemux_7_2_32_1_1_x.vhd</ns0:name>
+        <ns0:fileType>vhdlSource</ns0:fileType>
+        <ns0:userFileType>USED_IN_ipstatic</ns0:userFileType>
+      </ns0:file>
+      <ns0:file>
+        <ns0:name>hdl/vhdl/gesture_nn.vhd</ns0:name>
+        <ns0:fileType>vhdlSource</ns0:fileType>
+        <ns0:userFileType>USED_IN_ipstatic</ns0:userFileType>
+      </ns0:file>
+    </ns0:fileSet>
+    <ns0:fileSet>
+      <ns0:name>xilinx_softwaredriver_view_fileset</ns0:name>
+      <ns0:file>
+        <ns0:name>drivers/gesture_nn_v1_0/data/gesture_nn.mdd</ns0:name>
+        <ns0:userFileType>driver_mdd</ns0:userFileType>
+      </ns0:file>
+      <ns0:file>
+        <ns0:name>drivers/gesture_nn_v1_0/data/gesture_nn.tcl</ns0:name>
+        <ns0:userFileType>driver_tcl</ns0:userFileType>
+      </ns0:file>
+      <ns0:file>
+        <ns0:name>drivers/gesture_nn_v1_0/data/gesture_nn.yaml</ns0:name>
+        <ns0:userFileType>driver_yml</ns0:userFileType>
+      </ns0:file>
+      <ns0:file>
+        <ns0:name>drivers/gesture_nn_v1_0/src/CMakeLists.txt</ns0:name>
+        <ns0:userFileType>driver_src</ns0:userFileType>
+      </ns0:file>
+      <ns0:file>
+        <ns0:name>drivers/gesture_nn_v1_0/src/Makefile</ns0:name>
+        <ns0:userFileType>driver_src</ns0:userFileType>
+      </ns0:file>
+      <ns0:file>
+        <ns0:name>drivers/gesture_nn_v1_0/src/xgesture_nn.c</ns0:name>
+        <ns0:userFileType>driver_src</ns0:userFileType>
+      </ns0:file>
+      <ns0:file>
+        <ns0:name>drivers/gesture_nn_v1_0/src/xgesture_nn.h</ns0:name>
+        <ns0:userFileType>driver_src</ns0:userFileType>
+      </ns0:file>
+      <ns0:file>
+        <ns0:name>drivers/gesture_nn_v1_0/src/xgesture_nn_hw.h</ns0:name>
+        <ns0:userFileType>driver_src</ns0:userFileType>
+      </ns0:file>
+      <ns0:file>
+        <ns0:name>drivers/gesture_nn_v1_0/src/xgesture_nn_linux.c</ns0:name>
+        <ns0:userFileType>driver_src</ns0:userFileType>
+      </ns0:file>
+      <ns0:file>
+        <ns0:name>drivers/gesture_nn_v1_0/src/xgesture_nn_sinit.c</ns0:name>
+        <ns0:userFileType>driver_src</ns0:userFileType>
+      </ns0:file>
+    </ns0:fileSet>
+    <ns0:fileSet>
+      <ns0:name>xilinx_documentation_view_fileset</ns0:name>
+      <ns0:file>
+        <ns0:name>doc/ReleaseNotes.txt</ns0:name>
+        <ns0:userFileType>text</ns0:userFileType>
+      </ns0:file>
+    </ns0:fileSet>
+    <ns0:fileSet>
+      <ns0:name>xilinx_miscfiles_view_fileset</ns0:name>
+      <ns0:file>
+        <ns0:name>misc/logo.png</ns0:name>
+        <ns0:userFileType>image</ns0:userFileType>
+      </ns0:file>
+    </ns0:fileSet>
+    <ns0:fileSet>
+      <ns0:name>xilinx_xpgui_view_fileset</ns0:name>
+      <ns0:file>
+        <ns0:name>xgui/gesture_nn_v1_0.tcl</ns0:name>
+        <ns0:fileType>tclSource</ns0:fileType>
+        <ns0:userFileType>CHECKSUM_c62dcb67</ns0:userFileType>
+        <ns0:userFileType>XGUI_VERSION_2</ns0:userFileType>
+      </ns0:file>
+    </ns0:fileSet>
+    <ns0:fileSet>
+      <ns0:name>xilinx_utilityxitfiles_view_fileset</ns0:name>
+      <ns0:file>
+        <ns0:name>misc/logo.png</ns0:name>
+        <ns0:userFileType>image</ns0:userFileType>
+        <ns0:userFileType>LOGO</ns0:userFileType>
+      </ns0:file>
+    </ns0:fileSet>
+  </ns0:fileSets>
+  <ns0:description>An IP generated by Vitis HLS</ns0:description>
+  <ns0:parameters>
+    <ns0:parameter>
+      <ns0:name>C_M_AXI_GMEM_ENABLE_ID_PORTS</ns0:name>
+      <ns0:displayName>Enable ID ports</ns0:displayName>
+      <ns0:value ns0:format="bool" ns0:resolve="user" ns0:id="PARAM_VALUE.C_M_AXI_GMEM_ENABLE_ID_PORTS" ns0:order="1">true</ns0:value>
+    </ns0:parameter>
+    <ns0:parameter>
+      <ns0:name>C_M_AXI_GMEM_ID_WIDTH</ns0:name>
+      <ns0:displayName>ID width</ns0:displayName>
+      <ns0:value ns0:format="long" ns0:resolve="user" ns0:id="PARAM_VALUE.C_M_AXI_GMEM_ID_WIDTH" ns0:order="2" ns0:minimum="1" ns0:maximum="32" ns0:rangeType="long">1</ns0:value>
+      <ns0:vendorExtensions>
+        <ns1:parameterInfo>
+          <ns1:enablement>
+            <ns1:isEnabled ns1:resolve="dependent" ns1:id="PARAM_ENABLEMENT.C_M_AXI_GMEM_ID_WIDTH" ns1:dependency="(spirit:decode(id('PARAM_VALUE.C_M_AXI_GMEM_ENABLE_ID_PORTS')) = 1)">true</ns1:isEnabled>
+          </ns1:enablement>
+        </ns1:parameterInfo>
+      </ns0:vendorExtensions>
+    </ns0:parameter>
+    <ns0:parameter>
+      <ns0:name>C_M_AXI_GMEM_DATA_WIDTH</ns0:name>
+      <ns0:displayName>Data width</ns0:displayName>
+      <ns0:value ns0:format="long" ns0:resolve="user" ns0:id="PARAM_VALUE.C_M_AXI_GMEM_DATA_WIDTH" ns0:choiceRef="choice_list_40181835" ns0:order="3">32</ns0:value>
+    </ns0:parameter>
+    <ns0:parameter>
+      <ns0:name>C_M_AXI_GMEM_ENABLE_USER_PORTS</ns0:name>
+      <ns0:displayName>Enable USER ports</ns0:displayName>
+      <ns0:value ns0:format="bool" ns0:resolve="user" ns0:id="PARAM_VALUE.C_M_AXI_GMEM_ENABLE_USER_PORTS" ns0:order="4">false</ns0:value>
+    </ns0:parameter>
+    <ns0:parameter>
+      <ns0:name>C_M_AXI_GMEM_AWUSER_WIDTH</ns0:name>
+      <ns0:displayName>AWUSER width</ns0:displayName>
+      <ns0:value ns0:format="long" ns0:resolve="user" ns0:id="PARAM_VALUE.C_M_AXI_GMEM_AWUSER_WIDTH" ns0:order="5" ns0:minimum="1" ns0:maximum="1024" ns0:rangeType="long">1</ns0:value>
+      <ns0:vendorExtensions>
+        <ns1:parameterInfo>
+          <ns1:enablement>
+            <ns1:isEnabled ns1:resolve="dependent" ns1:id="PARAM_ENABLEMENT.C_M_AXI_GMEM_AWUSER_WIDTH" ns1:dependency="(spirit:decode(id('PARAM_VALUE.C_M_AXI_GMEM_ENABLE_USER_PORTS')) = 1)">false</ns1:isEnabled>
+          </ns1:enablement>
+        </ns1:parameterInfo>
+      </ns0:vendorExtensions>
+    </ns0:parameter>
+    <ns0:parameter>
+      <ns0:name>C_M_AXI_GMEM_WUSER_WIDTH</ns0:name>
+      <ns0:displayName>WUSER width</ns0:displayName>
+      <ns0:value ns0:format="long" ns0:resolve="user" ns0:id="PARAM_VALUE.C_M_AXI_GMEM_WUSER_WIDTH" ns0:order="6" ns0:minimum="1" ns0:maximum="1024" ns0:rangeType="long">1</ns0:value>
+      <ns0:vendorExtensions>
+        <ns1:parameterInfo>
+          <ns1:enablement>
+            <ns1:isEnabled ns1:resolve="dependent" ns1:id="PARAM_ENABLEMENT.C_M_AXI_GMEM_WUSER_WIDTH" ns1:dependency="(spirit:decode(id('PARAM_VALUE.C_M_AXI_GMEM_ENABLE_USER_PORTS')) = 1)">false</ns1:isEnabled>
+          </ns1:enablement>
+        </ns1:parameterInfo>
+      </ns0:vendorExtensions>
+    </ns0:parameter>
+    <ns0:parameter>
+      <ns0:name>C_M_AXI_GMEM_BUSER_WIDTH</ns0:name>
+      <ns0:displayName>BUSER width</ns0:displayName>
+      <ns0:value ns0:format="long" ns0:resolve="user" ns0:id="PARAM_VALUE.C_M_AXI_GMEM_BUSER_WIDTH" ns0:order="7" ns0:minimum="1" ns0:maximum="1024" ns0:rangeType="long">1</ns0:value>
+      <ns0:vendorExtensions>
+        <ns1:parameterInfo>
+          <ns1:enablement>
+            <ns1:isEnabled ns1:resolve="dependent" ns1:id="PARAM_ENABLEMENT.C_M_AXI_GMEM_BUSER_WIDTH" ns1:dependency="(spirit:decode(id('PARAM_VALUE.C_M_AXI_GMEM_ENABLE_USER_PORTS')) = 1)">false</ns1:isEnabled>
+          </ns1:enablement>
+        </ns1:parameterInfo>
+      </ns0:vendorExtensions>
+    </ns0:parameter>
+    <ns0:parameter>
+      <ns0:name>C_M_AXI_GMEM_ARUSER_WIDTH</ns0:name>
+      <ns0:displayName>ARUSER width</ns0:displayName>
+      <ns0:value ns0:format="long" ns0:resolve="user" ns0:id="PARAM_VALUE.C_M_AXI_GMEM_ARUSER_WIDTH" ns0:order="8" ns0:minimum="1" ns0:maximum="1024" ns0:rangeType="long">1</ns0:value>
+      <ns0:vendorExtensions>
+        <ns1:parameterInfo>
+          <ns1:enablement>
+            <ns1:isEnabled ns1:resolve="dependent" ns1:id="PARAM_ENABLEMENT.C_M_AXI_GMEM_ARUSER_WIDTH" ns1:dependency="(spirit:decode(id('PARAM_VALUE.C_M_AXI_GMEM_ENABLE_USER_PORTS')) = 1)">false</ns1:isEnabled>
+          </ns1:enablement>
+        </ns1:parameterInfo>
+      </ns0:vendorExtensions>
+    </ns0:parameter>
+    <ns0:parameter>
+      <ns0:name>C_M_AXI_GMEM_RUSER_WIDTH</ns0:name>
+      <ns0:displayName>RUSER width</ns0:displayName>
+      <ns0:value ns0:format="long" ns0:resolve="user" ns0:id="PARAM_VALUE.C_M_AXI_GMEM_RUSER_WIDTH" ns0:order="9" ns0:minimum="1" ns0:maximum="1024" ns0:rangeType="long">1</ns0:value>
+      <ns0:vendorExtensions>
+        <ns1:parameterInfo>
+          <ns1:enablement>
+            <ns1:isEnabled ns1:resolve="dependent" ns1:id="PARAM_ENABLEMENT.C_M_AXI_GMEM_RUSER_WIDTH" ns1:dependency="(spirit:decode(id('PARAM_VALUE.C_M_AXI_GMEM_ENABLE_USER_PORTS')) = 1)">false</ns1:isEnabled>
+          </ns1:enablement>
+        </ns1:parameterInfo>
+      </ns0:vendorExtensions>
+    </ns0:parameter>
+    <ns0:parameter>
+      <ns0:name>C_M_AXI_GMEM_USER_VALUE</ns0:name>
+      <ns0:displayName>USER value</ns0:displayName>
+      <ns0:value ns0:format="bitString" ns0:resolve="user" ns0:id="PARAM_VALUE.C_M_AXI_GMEM_USER_VALUE" ns0:order="10" ns0:bitStringLength="32">0x00000000</ns0:value>
+      <ns0:vendorExtensions>
+        <ns1:parameterInfo>
+          <ns1:enablement>
+            <ns1:isEnabled ns1:resolve="dependent" ns1:id="PARAM_ENABLEMENT.C_M_AXI_GMEM_USER_VALUE" ns1:dependency="(spirit:decode(id('PARAM_VALUE.C_M_AXI_GMEM_ENABLE_USER_PORTS')) = 1)">false</ns1:isEnabled>
+          </ns1:enablement>
+        </ns1:parameterInfo>
+      </ns0:vendorExtensions>
+    </ns0:parameter>
+    <ns0:parameter>
+      <ns0:name>C_M_AXI_GMEM_PROT_VALUE</ns0:name>
+      <ns0:displayName>PROT value</ns0:displayName>
+      <ns0:value ns0:format="bitString" ns0:resolve="user" ns0:id="PARAM_VALUE.C_M_AXI_GMEM_PROT_VALUE" ns0:order="11" ns0:bitStringLength="3">"000"</ns0:value>
+    </ns0:parameter>
+    <ns0:parameter>
+      <ns0:name>C_M_AXI_GMEM_CACHE_VALUE</ns0:name>
+      <ns0:displayName>CACHE value</ns0:displayName>
+      <ns0:value ns0:format="bitString" ns0:resolve="user" ns0:id="PARAM_VALUE.C_M_AXI_GMEM_CACHE_VALUE" ns0:order="12" ns0:bitStringLength="4">"0011"</ns0:value>
+    </ns0:parameter>
+    <ns0:parameter>
+      <ns0:name>Component_Name</ns0:name>
+      <ns0:value ns0:resolve="user" ns0:id="PARAM_VALUE.Component_Name" ns0:order="1">gesture_nn_v1_0</ns0:value>
+    </ns0:parameter>
+    <ns0:parameter>
+      <ns0:name>clk_period</ns0:name>
+      <ns0:value ns0:id="PARAM_VALUE.clk_period" ns0:order="13">10</ns0:value>
+    </ns0:parameter>
+    <ns0:parameter>
+      <ns0:name>machine</ns0:name>
+      <ns0:value ns0:id="PARAM_VALUE.machine" ns0:order="14">64</ns0:value>
+    </ns0:parameter>
+    <ns0:parameter>
+      <ns0:name>combinational</ns0:name>
+      <ns0:value ns0:id="PARAM_VALUE.combinational" ns0:order="15">0</ns0:value>
+    </ns0:parameter>
+    <ns0:parameter>
+      <ns0:name>latency</ns0:name>
+      <ns0:value ns0:id="PARAM_VALUE.latency" ns0:order="16">undef</ns0:value>
+    </ns0:parameter>
+    <ns0:parameter>
+      <ns0:name>II</ns0:name>
+      <ns0:value ns0:id="PARAM_VALUE.II" ns0:order="17">undef</ns0:value>
+    </ns0:parameter>
+  </ns0:parameters>
+  <ns0:vendorExtensions>
+    <ns1:coreExtensions>
+      <ns1:supportedFamilies>
+        <ns1:family ns1:lifeCycle="Pre-Production">zynq</ns1:family>
+      </ns1:supportedFamilies>
+      <ns1:taxonomies>
+        <ns1:taxonomy>/VITIS_HLS_IP</ns1:taxonomy>
+      </ns1:taxonomies>
+      <ns1:displayName>Gesture_nn</ns1:displayName>
+      <ns1:definitionSource>HLS</ns1:definitionSource>
+      <ns1:coreRevision>2114920935</ns1:coreRevision>
+      <ns1:coreCreationDateTime>2026-12-17T11:16:14Z</ns1:coreCreationDateTime>
+      <ns1:sdxKernelAttributes>
+        <ns1:sdx_kernel>true</ns1:sdx_kernel>
+        <ns1:sdx_kernel_type>hls</ns1:sdx_kernel_type>
+      </ns1:sdxKernelAttributes>
+    </ns1:coreExtensions>
+    <ns1:packagingInfo>
+      <ns1:xilinxVersion>2026.1</ns1:xilinxVersion>
+      <ns1:checksum ns1:scope="busInterfaces" ns1:value="54857a0e" />
+      <ns1:checksum ns1:scope="addressSpaces" ns1:value="dbf0574b" />
+      <ns1:checksum ns1:scope="memoryMaps" ns1:value="e275b238" />
+      <ns1:checksum ns1:scope="fileGroups" ns1:value="dcef7869" />
+      <ns1:checksum ns1:scope="ports" ns1:value="3c4af7a9" />
+      <ns1:checksum ns1:scope="hdlParameters" ns1:value="04fc6553" />
+      <ns1:checksum ns1:scope="parameters" ns1:value="87042047" />
+    </ns1:packagingInfo>
+  </ns0:vendorExtensions>
+</ns0:component>

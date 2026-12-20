@@ -1,0 +1,81 @@
+{
+  "schema_version": 2,
+  "part": "xc7z020clg400-1",
+  "clock_ns": 10,
+  "classes": [
+    "circle",
+    "square",
+    "triangle",
+    "line",
+    "idle"
+  ],
+  "channels": [
+    "ax",
+    "ay",
+    "az",
+    "gx",
+    "gy",
+    "gz"
+  ],
+  "window": {
+    "default": 364,
+    "hop": 32,
+    "min": 16,
+    "max": 512
+  },
+  "fixed": {
+    "nn_fraction": 12,
+    "filter_fraction": 30
+  },
+  "cnn": {
+    "channels1": 8,
+    "channels2": 16,
+    "kernel1": 5,
+    "kernel2": 3,
+    "quantization_aware": true
+  },
+  "snn": {
+    "hidden1": 32,
+    "hidden2": 16,
+    "beta_num": 115,
+    "beta_den": 128,
+    "threshold_q12": 4096,
+    "delta_q12": 512
+  },
+  "preprocessing": {
+    "sample_hz": 104,
+    "cutoff_hz": 10,
+    "fir_taps": 15,
+    "warmup": 0,
+    "mean": [
+      0.005650846445437937,
+      0.19243051950056644,
+      -0.09230795670142818,
+      0.0018663667561990601,
+      0.0016515271532510293,
+      -0.00012209059901651067
+    ],
+    "inverse_std": [
+      15.814181237846936,
+      12.282452235320129,
+      12.889560528020425,
+      14.606670694218872,
+      14.047909583114745,
+      13.847768700177197
+    ],
+    "condition": "iir",
+    "initialization": "first_sample_steady"
+  },
+  "weights": {
+    "placeholder": false,
+    "seed": 2026
+  },
+  "addresses": {
+    "input": "0x40000000",
+    "timing_gpio": "0x40010000",
+    "control_shutdown": "0x40020000",
+    "memory_shutdown": "0x40030000",
+    "imu": "0x40040000",
+    "accelerator": "0x44a00000"
+  }
+}
